@@ -195,7 +195,7 @@ function renderResults(data) {
 // ======================================================
 
 document.addEventListener("DOMContentLoaded", () => {
-    loadHistory();
+    loadDatabaseHistory();
     // Your existing theme/tab logic...
 });
 
