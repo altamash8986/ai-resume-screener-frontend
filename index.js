@@ -327,7 +327,7 @@ function apply_filter_setting(){
 
 
     rows.forEach(row=>{
-        const decision_text_setting = row.cells[3].innerText;
+        const decision_text_setting = row.cells[2].innerText;
 
         if(filter_val_setting==="all"){
             row.style.display = "";

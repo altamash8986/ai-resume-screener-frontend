@@ -528,7 +528,15 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     width: 100px;
     flex-direction: column;
     float: right;
-
+}
+#filter{
+    display: inline-flex;
+    color: rgba(134, 192, 48, 0.836);
+    margin-top: 0;
+    margin-bottom: 2px;
+    width: 100px;
+    flex-direction: column;
+    float: right;
 }
 
 
