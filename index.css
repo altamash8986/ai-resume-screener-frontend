@@ -481,6 +481,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     color: var(--text-main);
     margin-top: 20px;
     width: 100%;
+    min-height: 550px;
 }
 
 .placeholder-icon {
