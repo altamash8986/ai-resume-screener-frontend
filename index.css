@@ -522,7 +522,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 
 #filter_div{
     display: inline-flex;
-    color: var(--text-main);
+    color: rgb(125, 201, 10);
     margin-top: 0;
     margin-bottom: 2px;
     width: 100px;
