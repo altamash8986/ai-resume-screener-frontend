@@ -165,8 +165,17 @@ function renderResults(data) {
 
     data.results.forEach((row, index) => {
         const tr = document.createElement("tr");
-        const isHighRisk = row.Authenticity.includes("High Risk");
-        const authColor = isHighRisk ? "#ffcc00" : "#10b981";
+        let authColor = "#10b981";
+        let authWeight = "normal";
+
+        if (row.Authenticity.includes("AI Generated")){
+            authColor = "#ef4444";
+            authWeight = "bold";
+        }
+        else if(row.Authenticity.includes("Mixed Content")|| row.Authenticity.includes("High Risk")){
+            authColor = "#f59e0b"; 
+            authWeight = "bold";
+        }
 
         tr.innerHTML = `
             <td><strong>${index + 1}</strong></td>
