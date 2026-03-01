@@ -480,7 +480,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     text-align: center;
     color: var(--text-main);
     margin-top: 20px;
-    width: 80%;
+    width: 100%;
 }
 
 .placeholder-icon {
