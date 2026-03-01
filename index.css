@@ -473,8 +473,8 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 60px;
-    padding-bottom: 30px;
+    padding: 80px 60px;
+    
     background: var(--bg-table); 
     border: 2px dashed var(--border-color);
     border-radius: 12px;
