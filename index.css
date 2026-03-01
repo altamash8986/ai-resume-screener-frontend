@@ -590,7 +590,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     gap: 25px;
 }
 
-.sidebar-group h3 {
+.sidebar-group h2 {
     font-size: 1rem;
     color: #f8f9fb;
     margin-bottom: 15px;
