@@ -367,6 +367,14 @@
                 <button id="themeToggle" class="btn-secondary" onclick="toggleTheme()">☀️ Light Mode</button>
             </div>
 
+              <div class="sidebar-group">
+                <label for="filter_setting">Filter: </label>
+                <select  id="filter_setting" onchange="apply_filter_setting()">
+                    <option value="all">All</option>
+                    <option value="selected">Selected</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
                <div class="sidebar-group">
                 <h2>🔍 Search Records</h2>
                 <input type="text" id="dbSearchInput" 
@@ -380,20 +388,13 @@
                 <button id="clearDbBtn" class="btn-danger" onclick="clearDatabase()">🗑️ Wipe Database</button>
                 <p class="warning-text">This action is permanent.</p>
             </div>
-          <div class="filter_div">
-                <label for="filter_setting">Filter: </label>
-                <select  id="filter_setting" onchange="apply_filter_setting()">
-                    <option value="all">All</option>
-                    <option value="selected">Selected</option>
-                    <option value="rejected">Rejected</option>
-                </select>
-            </div>
+        
          
         </aside>
 
         <main class="settings-main">
             <div class="db-header">
-                <h2 id="db_filter">🗄️ Database Records</h2>
+                <h2 >🗄️ Database Records</h2>
 
               
                 <span id="recordCount" class="badge">0 Records Found</span>

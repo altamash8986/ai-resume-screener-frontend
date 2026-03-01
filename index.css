@@ -519,9 +519,6 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 #sc_h{
     display: inline-block;
 }
-#db_filter{
-    display: inline-block;
-}
 
 .filter_div{
     display: inline-flex;
