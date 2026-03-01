@@ -318,6 +318,26 @@ function apply_filter(){
         else{
             row.style.display = "none";
         }
+    })}
+
+// filter setting function 
+function apply_filter_setting(){
+    const filter_val_setting = document.getElementById("filter_setting").value;
+    const rows = document.querySelectorAll("#tableBody tr");
+
+
+    rows.forEach(row=>{
+        const decision_text_setting = row.cells[3].innerText;
+
+        if(filter_val_setting==="all"){
+            row.style.display = "";
+        }
+        else if(decision_text_setting.toLowerCase().includes(filter_val_setting.toLowerCase())){
+            row.style.display = "";
+        }
+        else{
+            row.style.display = "none";
+        }
     })
 
 }
