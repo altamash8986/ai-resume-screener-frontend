@@ -41,6 +41,7 @@ body {
     margin-top: 0; 
     border: 1px solid var(--layout-border); 
     transition: border-color 0.3s;
+    
 }
 
 .sidebar { 
@@ -569,8 +570,10 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 .layout {
     display: flex;
     gap: 20px;
-    height: 80vh; /* Adjust based on your viewport */
+    height: auto; /* Adjust based on your viewport */
     padding: 20px;
+    border: 1px solid var(--layout-border);
+    transition: border-color 0.3;
 }
 
 /* Sidebar Styling */
