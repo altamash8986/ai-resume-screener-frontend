@@ -520,9 +520,9 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     display: inline-block;
 }
 
-#filter_div{
+.filter_div{
     display: inline-flex;
-    color: rgb(125, 201, 10);
+    color: rgba(134, 192, 48, 0.836);
     margin-top: 0;
     margin-bottom: 2px;
     width: 100px;

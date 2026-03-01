@@ -121,7 +121,7 @@
             <main class="content">
             <h1 id="sc_h">📄 Resume Analysis Report</h1>
 
-            <div id="filter_div">
+            <div class="filter_div">
                 <label for="filter">Filter: </label>
                 <select  id="filter" onchange="apply_filter()">
                     <option value="all">All</option>
@@ -385,11 +385,17 @@
         </aside>
 
         <main class="settings-main">
-
-
-
             <div class="db-header">
                 <h2>🗄️ Database Records</h2>
+
+                <div class="filter_div">
+                <label for="filter">Filter: </label>
+                <select  id="filter" onchange="apply_filter_setting()">
+                    <option value="all">All</option>
+                    <option value="selected">Selected</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
                 <span id="recordCount" class="badge">0 Records Found</span>
             </div>
             
