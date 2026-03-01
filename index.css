@@ -490,6 +490,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 }
 
 .instruction-box {
+    border: 1px dashed  #3b82f6;
     text-align: left;
     background: var(--bg-table);
     padding: 20px;
