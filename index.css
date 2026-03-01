@@ -653,6 +653,43 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     border-top: none;
 }
 
+/* media query for adjust size */
+
+@media screen and (max-width:768px){
+    .layout{
+        flex-direction: column !important;
+        height: auto !important;
+        padding: 10px !important;
+    }
+
+    .sidebar, .settings-sidebar{
+        width: 100% !important;
+        flex:none !important;
+        border-right: none !important;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 15px;
+    }
+    .content, .settings-main{
+        padding: 10px 0 !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .db-table-container,table{
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .tab{
+        overflow-x: auto;
+        white-space: nowrap;
+        flex-wrap: nowrap;
+    }
+    .tab::-webkit-scrollbar{
+        display: none;
+    }
+}
+
 /* =========================================
    11. FOOTER
 ========================================= */
