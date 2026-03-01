@@ -380,8 +380,13 @@
                 <button id="clearDbBtn" class="btn-danger" onclick="clearDatabase()">🗑️ Wipe Database</button>
                 <p class="warning-text">This action is permanent.</p>
             </div>
-            
-            </div id="recordCount" class="badge">0 Records Found
+          <div class="filter_div">
+                <label for="filter_setting">Filter: </label>
+                <select  id="filter_setting" onchange="apply_filter_setting()">
+                    <option value="all">All</option>
+                    <option value="selected">Selected</option>
+                    <option value="rejected">Rejected</option>
+                </select>
             </div>
          
         </aside>
@@ -390,14 +395,9 @@
             <div class="db-header">
                 <h2 id="db_filter">🗄️ Database Records</h2>
 
-                <div class="filter_div">
-                <label for="filter_setting">Filter: </label>
-                <select  id="filter_setting" onchange="apply_filter_setting()">
-                    <option value="all">All</option>
-                    <option value="selected">Selected</option>
-                    <option value="rejected">Rejected</option>
-                </select>
-            
+              
+                <span id="recordCount" class="badge">0 Records Found</span>
+            </div>
             
             <div class="db-table-container">
                 <table id="dbHistoryTable">
