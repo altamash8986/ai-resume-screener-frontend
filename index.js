@@ -323,7 +323,7 @@ function apply_filter(){
 // filter setting function 
 function apply_filter_setting(){
     const filter_val_setting = document.getElementById("filter_setting").value;
-    const rows = document.querySelectorAll("#tableBody tr");
+    const rows = document.querySelectorAll("#dbTableBody tr");
 
 
     rows.forEach(row=>{
