@@ -2,26 +2,25 @@
    1. THEME VARIABLES (DARK / LIGHT MODE)
 ========================================= */
 :root {
-    --bg-body: #ffffff;        /* Light background */
-    --bg-sidebar: #ffffffc2;     /* White sidebar */
+    --bg-body: #ffffff;             /* Light background */
+    --bg-sidebar: rgba(255, 255, 255, 0.9);   /* White sidebar */
     --bg-table: rgba(253, 253, 253, 0.993); /* Light table background */
-    --text-main: #333333;      /* Dark text */
-    --heading-color: #2c3e50;  /* Dark blue headings */
-    --border-color:#114fae;      /* Light gray borders */
-    --input-bg: #ffffff;       /* White inputs */
-    --layout-border: black;    /* Layout border */
+    --text-main: #333333;           /* Dark text */
+    --heading-color: #2c3e50;       /* Dark blue headings */
+    --border-color:#114fae;         /* Light gray borders */
+    --input-bg: #ffffff;            /* White inputs */
+    --layout-border: black;         /* Layout border */
 }
 
-/* When Dark Mode is active, these colors take over */
 body.dark-mode {
-    --bg-body: #0f172a;        /* Deep dark slate */
-    --bg-sidebar: #1e293b;     /* Darker slate for sidebar */
-    --bg-table: #1e293b;       /* Dark slate for table */
-    --text-main: #f8fafc;      /* Bright white text */
-    --heading-color: #60a5fa;  /* Light blue headings */
-    --border-color: #334155;   /* Dark borders */
-    --input-bg: #334155;       /* Dark inputs */
-    --layout-border: #3a4a62;  /* Soft dark layout border */
+    --bg-body: #0f172a;             /* Deep dark slate */
+    --bg-sidebar: #1e293b;          /* Darker slate for sidebar */
+    --bg-table: #1e293b;            /* Dark slate for table */
+    --text-main: #f8fafc;           /* Bright white text */
+    --heading-color: #60a5fa;       /* Light blue headings */
+    --border-color: #334155;        /* Dark borders */
+    --input-bg: #334155;            /* Dark inputs */
+    --layout-border: #3a4a62;       /* Soft dark layout border */
 }
 
 /* =========================================
@@ -41,7 +40,6 @@ body {
     margin-top: 0; 
     border: 1px solid var(--layout-border); 
     transition: border-color 0.3s;
-    
 }
 
 .sidebar { 
@@ -59,17 +57,22 @@ body {
     padding: 0px 30px;  
     overflow-y: auto;
     margin-top: 0px;
-      
 }
 
-h1, h2 { color: var(--heading-color); transition: color 0.3s; }
-.hidden { display: none; }
+h1, h2 { 
+    color: var(--heading-color); 
+    transition: color 0.3s; 
+}
+
+.hidden { 
+    display: none !important; 
+}
 
 /* =========================================
    3. HEADER STYLES
 ========================================= */
 .main-header {
-    background-color: #1f2937; /* Dark Navy theme stays the same in both modes */
+    background-color: #1f2937; 
     color: #ffffff;
     display: flex;
     justify-content: space-between;
@@ -80,7 +83,11 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     border-bottom: 4px solid #007bff;
 }
 
-.header-left { display: flex; align-items: center; gap: 15px; }
+.header-left { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
 
 .logo-icon {
     font-size: 2.5rem;
@@ -92,7 +99,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 
 .header-titles h1 {
     margin: 0;
-    font-size:1.5rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 0.5px;
     display: flex;
@@ -117,7 +124,11 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     color: #9ca3af;
 }
 
-.header-right { display: flex; align-items: center; gap: 25px; }
+.header-right { 
+    display: flex; 
+    align-items: center; 
+    gap: 25px; 
+}
 
 .github-link {
     display: flex;
@@ -129,7 +140,10 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     font-weight: 600;
     transition: color 0.2s;
 }
-.github-link:hover { color: #ffffff; }
+
+.github-link:hover { 
+    color: #ffffff; 
+}
 
 .user-profile {
     display: flex;
@@ -138,9 +152,23 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     border-left: 1px solid #4b5563;
     padding-left: 20px;
 }
-.user-info { display: flex; flex-direction: column; text-align: right; }
-.user-name { font-weight: 600; font-size: 0.95rem; }
-.user-role { font-size: 0.75rem; color: #007bff; font-weight: bold; }
+
+.user-info { 
+    display: flex; 
+    flex-direction: column; 
+    text-align: right; 
+}
+
+.user-name { 
+    font-weight: 600; 
+    font-size: 0.95rem; 
+}
+
+.user-role { 
+    font-size: 0.75rem; 
+    color: #007bff; 
+    font-weight: bold; 
+}
 
 .avatar {
     background: linear-gradient(135deg, #007bff, #0056b3);
@@ -157,7 +185,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 }
 
 /* =========================================
-   4. TABS
+   4. NAVIGATION TABS
 ========================================= */
 .tab {
     display: flex;
@@ -206,9 +234,14 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 /* =========================================
    5. SIDEBAR FORMS & BUTTONS
 ========================================= */
-label { display: block; margin-top: 10px; font-weight: bold; font-size: 1.2rem; }
+label { 
+    display: block; 
+    margin-top: 10px; 
+    font-weight: bold; 
+    font-size: 1.2rem; 
+}
 
-select, input[type="number"], textarea { 
+select, input[type="number"], input[type="text"], textarea { 
     width: 100%; 
     padding: 8px; 
     margin-top: 5px; 
@@ -216,6 +249,7 @@ select, input[type="number"], textarea {
     border-radius: 4px; 
     background-color: var(--input-bg);
     color: var(--text-main);
+    box-sizing: border-box; /* Prevent width issues */
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
@@ -227,9 +261,12 @@ select, input[type="number"], textarea {
     border-radius: 10px; 
     cursor: pointer; 
 }
-#resumeFiles { cursor: pointer; }
 
-button { 
+#resumeFiles { 
+    cursor: pointer; 
+}
+
+button.action-btn, button#submit_btn, button#downloadBtn, button#comp_submit_btn { 
     width: 100%; 
     background: #007bff; 
     color: white; 
@@ -238,12 +275,18 @@ button {
     margin-top: 20px; 
     border-radius: 5px; 
     cursor: pointer; 
-    font-weight: bold; 
+    font-weight: bold;
+    transition: background 0.2s;
 }
-button:hover { background: #0056b3; }
-#downloadBtn { background: #28a745; }
 
-/* THEME TOGGLE BUTTON */
+button.action-btn:hover, button#submit_btn:hover { 
+    background: #0056b3; 
+}
+
+#downloadBtn { 
+    background: #28a745; 
+}
+
 .theme-btn {
     background-color: var(--bg-body);
     color: var(--text-main);
@@ -257,7 +300,11 @@ button:hover { background: #0056b3; }
     font-size: 1rem;
     transition: 0.3s;
 }
-.theme-btn:hover { background-color: #007bff; color: white; }
+
+.theme-btn:hover { 
+    background-color: #007bff; 
+    color: white; 
+}
 
 /* =========================================
    6. TABLES & PROGRESS BARS
@@ -273,14 +320,24 @@ table {
 
 th, td { 
     padding: 10px;
-    font-size: 20px; 
+    font-size: 16px; /* Reduced from 20px for better data fit */
     text-align: left; 
     border-bottom: 1px solid var(--border-color); 
 }
 
-th { background: #2c3e50; color: white; padding: 5px 5px; }
+th { 
+    background: #2c3e50; 
+    color: white; 
+    padding: 10px 5px; 
+}
 
-.progress-bar { background: #e9ecef; border-radius: 3px; height: 20px; position: relative; }
+.progress-bar { 
+    background: #e9ecef; 
+    border-radius: 3px; 
+    height: 20px; 
+    position: relative; 
+}
+
 .progress-fill { 
     background: linear-gradient(to right, #db0909, #007f00); 
     height: 100%; 
@@ -291,14 +348,28 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     line-height: 20px;
 }
 
+/* Clickable Table Rows */
+#dbTableBody tr {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#dbTableBody tr:hover {
+    background-color: rgba(59, 130, 246, 0.15);
+    border-left: 3px solid #3b82f6;
+}
+
+/* Batch Separation */
+.batch-separator {
+    border-top: 3px solid #3b82f6 !important;
+    margin-top: 15px;
+}
 
 /* =========================================
-   7.  CLUSTERING 
+   7. CLUSTERING & UI STATES
 ========================================= */
-
-/* background */
 .chart-container {
-    background:var(bg);
+    background: var(--bg-table);
     border: 1px solid #334155;
     border-radius: 12px;
     padding: 25px;
@@ -314,10 +385,8 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     margin-bottom: 10px;
 }
 
-/* ML Search Engine */
 .status-pill {
     background: rgba(16, 185, 129, 0.1);
-    
     color: #10b981;
     border: 1px solid #10b981;
     padding: 4px 12px;
@@ -334,154 +403,21 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     background: var(--bg-body);
     border-radius: 10px;
     overflow: hidden;
-    
 }
 
-#cluster_chart_img {
-    max-width: 100%;
-    height: auto;
-    display: none; /* Hidden until JS fetches data */
-}
-
-/* Action Button */
-.action-btn {
-    width: 100%;
-    padding: 12px;
-    background: #3b82f6;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    margin: 15px 0;
-    transition: 0.3s;
-}
-
-.action-btn:hover { background: #2563eb; }
-
-/* Cluster Dots */
-.dot { height: 12px; width: 12px; border-radius: 50%; }
-.green { background: #10b981; }
-.yellow { background: #f59e0b; }
-.red { background: #ef4444; }
-
-
-
-/* =========================================
-   8. Salary tab css
-========================================= */
-.budget-card {
-    background:  var(--bg-table); 
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    color: #1e293b;
-}
-
-.checkbox-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 20px;
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    min-height: 80px;
-    align-items: center;
-}
-
-/* Individual Candidate Checkbox Pills */
-.candidate-pill {
-    display: flex;
-    align-items: center;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.candidate-pill:hover {
-    border-color: #3b82f6;
-    background: #eff6ff;
-}
-
-.candidate-pill input {
-    margin-right: 10px;
-    cursor: pointer;
-}
-
-/* Summary Box */
-.summary-box {
-    text-align: center;
-    background: #eff6ff; 
-    padding: 40px 20px;
-    border-radius: 12px;
-    border: 1px solid #dbeafe;
-    margin-top: 20px;
-}
-
-.summary-label {
-    font-size: 1.1rem;
-    color: #475569;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-.budget-value {
-    color: #3b82f6; /* Professional blue */
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin: 0;
-    letter-spacing: -1px;
-}
-
-/* Buttons */
-.btn-group {
-    display: flex;
-    gap: 12px;
-}
-
-.secondary-btn {
-    flex: 1;
-    padding: 12px;
-    background: #e2e8f0;
-    color: #475569;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.secondary-btn:hover {
-    background: #cbd5e1;
-}
-
-.clear-btn {
-    background: #ff0101 !important;
-    margin-top: 20px;
-}
-
-
-
+/* Empty State Styling */
 .empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 100px 60px;
-    
+    padding: 80px 40px;
     background: var(--bg-table); 
     border: 2px dashed var(--border-color);
     border-radius: 12px;
     text-align: center;
     color: var(--text-main);
     margin-top: 20px;
-    
 }
 
 .placeholder-icon {
@@ -491,9 +427,9 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 }
 
 .instruction-box {
-    border: 1px solid  #3b82f6;
+    border: 1px solid #3b82f6;
     text-align: left;
-    background: var(--bg-table);
+    background: var(--bg-body);
     padding: 20px;
     border-radius: 8px;
     margin-top: 25px;
@@ -511,96 +447,118 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     font-size: 1rem;
 }
 
-
 /* =========================================
-   10. FILTER
+   8. SALARY DASHBOARD
 ========================================= */
-
-#sc_h{
-    display: inline-block;
+.budget-card {
+    background: var(--bg-table); 
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-.filter_div{
-    display: inline-flex;
-    color: var(--heading-color);
-    margin-top: 0;
-    margin-bottom: 2px;
-    width: 100px;
-    flex-direction: column;
-    float: right;
-}
-
-
-/* spinner */
-
-.spinner{
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #007bff;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 10px auto;
-}
-
-@keyframes spin{
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-
-/* =========================================
-   10. Database
-========================================= */
-
-#clearDbBtn {
-    background-color: #ef4444; /* Red for danger */
-    color: white;
-    padding: 10px 15px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    margin-left: 10px;
-}
-
-#clearDbBtn:hover {
-    background-color: #dc2626;
-}
-
-
-/* Settings and more  Tab Layout */
-.layout {
+.checkbox-grid {
     display: flex;
-    gap: 20px;
-    height: auto; /* Adjust based on your viewport */
+    flex-wrap: wrap;
+    gap: 12px;
     padding: 20px;
-    border: 1px solid var(--layout-border);
-    transition: border-color 0.3;
+    background: var(--input-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 80px;
+    align-items: center;
 }
 
-/* Sidebar Styling */
+.candidate-pill {
+    display: flex;
+    align-items: center;
+    background: var(--bg-body);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.candidate-pill:hover {
+    border-color: #3b82f6;
+}
+
+.candidate-pill input {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.summary-box {
+    text-align: center;
+    background: rgba(59, 130, 246, 0.1); 
+    padding: 40px 20px;
+    border-radius: 12px;
+    border: 1px solid #dbeafe;
+    margin-top: 20px;
+}
+
+.summary-label {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.budget-value {
+    color: #3b82f6; 
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 12px;
+    background: var(--bg-sidebar);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.secondary-btn:hover {
+    background: var(--border-color);
+}
+
+/* =========================================
+   9. SETTINGS & UTILITIES
+========================================= */
 .settings-sidebar {
-    flex: 0 0 280px; /* Fixed width sidebar */
+    flex: 0 0 280px; 
     background: var(--bg-sidebar);
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #334155;
+    border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-.sidebar-group h3 {
-    font-size: 1rem;
-    color: #f8f9fb;
+.sidebar-group h2 {
+    font-size: 1.2rem;
     margin-bottom: 15px;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 5px;
 }
 
-/* Main Area Styling */
 .settings-main {
-    flex: 1; /* Takes up remaining space */
+    flex: 1; 
     background: var(--bg-table);
     border-radius: 12px;
     padding: 20px;
@@ -614,51 +572,100 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     margin-bottom: 20px;
 }
 
-.warning-text {
-    font-size: 0.75rem;
+.spinner {
+    border: 4px solid var(--input-bg);
+    border-top: 4px solid #007bff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   10. MODAL
+========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background: var(--bg-body);
+    width: 90%;
+    max-width: 900px;
+    height: 85vh;
+    border-radius: 12px;
+    border: 1px solid #3b82f6;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: var(--bg-table);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.modal-header h2 { margin: 0; font-size: 1.5rem; }
+.modal-subtitle { margin: 5px 0 0 0; font-size: 0.9rem; color: #3b82f6; font-weight: bold; }
+
+.close-modal-btn {
+    background: transparent;
     color: #ef4444;
-    margin-top: 8px;
+    border: none;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: auto;
+    margin: 0;
 }
 
-/* Table container to ensure scrolling within main */
-.db-table-container {
-    border: 1px solid #334155;
+.close-modal-btn:hover { 
+    color: #dc2626; 
+    transform: scale(1.1); 
+}
+
+.modal-body {
+    flex: 1;
+    padding: 20px;
+    background: var(--bg-sidebar); 
+    overflow: hidden;
+    display: flex;
+}
+
+.preview-box {
+    flex: 1;
+    background: var(--bg-body);
     border-radius: 8px;
-    background: #0f172a;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    padding: 20px;
 }
-
-
-.sidebar-search {
-    width: 100%;
-    padding: 5px;
-    background:var(--bg-sidebar);
-    border: 1px solid #334155;
-    border-radius: 8px;
-    color: var(--text-main);
-    font-size: 1.5rem;
-    outline: none;
-    transition: border-color 0.3s ease;
-}
-
-.sidebar-search:focus {
-    border-color: #3b82f6; /* Blue focus ring */
-}
-
-
-/* Creates a visual break between different screening sessions */
-.batch-separator {
-    border-top: 3px solid #3b82f6 !important; /* Blue line to show new session */
-    margin-top: 15px;
-    
-}
-
-/* Optional: Add a subtle background to alternate batches */
-.batch-separator ~ tr:not(.batch-separator) {
-    
-    border-top: none;
-}
-
- 
 
 /* =========================================
    11. FOOTER
@@ -685,4 +692,7 @@ footer {
     font-weight: 600;
     transition: color 0.3s ease;
 }
-.footer-links a:hover { color: #ffffff; text-decoration: underline; }
+.footer-links a:hover { 
+    color: #ffffff; 
+    text-decoration: underline; 
+}
