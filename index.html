@@ -1,56 +1,60 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Advanced AI Resume Screener PRO | Candidate ATS</title>
+    <title>Advanced AI Resume Screener</title>
     <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="header-left">
-            <div class="logo-icon">🎯</div>
-            <div class="header-titles">
-                <h1>AI Resume Screener <span class="pro-badge">PRO</span></h1>
-                <p>Intelligent Applicant Tracking System</p>
-            </div>
+    <!-- header -->
+<header class="main-header">
+    <div class="header-left">
+        <div class="logo-icon">🎯</div>
+        <div class="header-titles">
+            <h1>AI Resume Screener <span class="pro-badge">PRO</span></h1>
+            <p>Intelligent Applicant Tracking System</p>
         </div>
+    </div>
+    
+    <div class="header-right">
         
-        <div class="header-right">
-            <div class="user-profile">
-                <div class="user-info">
-                    <span class="user-name">Mohd Altamash</span>
-                    <span class="user-role">Administrator</span>
-                </div>
-                <div class="avatar">MA</div>
+        <div class="user-profile">
+            <div class="user-info">
+                <span class="user-name">Mohd Altamash</span>
+                <span class="user-role">Administrator</span>
             </div>
+            <div class="avatar">MA</div>
         </div>
-    </header>
+    </div>
+</header>
 
-    <nav class="tab">
-        <button class="tab_link active" id="defaultOpen" onclick="openTab(event, 'screener')">Screener</button>
+<!-- -------------------------------------------------------------------------- -->
+
+    <div class="tab">
+        <button class="tab_link" id="defaultOpen" onclick="openTab(event, 'screener')">Screener</button>
         <button class="tab_link" onclick="openTab(event, 'comparison')">Comparison</button>
-        <button class="tab_link" onclick="openTab(event, 'clustering')">Talent Clustering</button>
-        <button class="tab_link" onclick="openTab(event, 'salary')">Salary Prediction</button>
+        <button class="tab_link" onclick="openTab(event, 'clustering')">Talent Clustering </button>
+        <button class="tab_link" onclick="openTab(event, 'salary')">Salary Prediction </button>
         <button class="tab_link" onclick="openTab(event, 'settings')">Settings and More</button>
-    </nav>
+        
+    </div>
 
-
-    <main id="screener" class="tabcontent" style="display: block;">
+    <div id="screener" class="tabcontent">
         <div class="layout">
             <aside class="sidebar">
                 <h2>⚙️ Settings</h2>
                 
-                <label for="input_mode">Input Mode</label>
+                <label>Input Mode</label>
                 <select id="input_mode" onchange="toggleMode()">
                     <option value="Use Job Role">Use Job Role</option>
                     <option value="Custom JD">Custom JD</option>
                 </select>
 
                 <div id="role_div">
-                    <label for="role">Job Role</label>
+                    <label>Job Role</label>
                     <select id="role">
                         <option value="AI/ML Engineer">AI/ML Engineer</option>
                         <option value="Software Engineer">Software Engineer</option>
@@ -67,25 +71,26 @@
                 </div>
 
                 <div id="jd_div" class="hidden">
-                    <label for="jd_text">Custom Job Description</label>
+                    <label>Custom Job Description</label>
                     <textarea id="jd_text" rows="4"></textarea>
                 </div>
 
-                <label for="hiring_strategy">Hiring Strategy</label>
+                <label>Hiring Strategy</label>
                 <select id="hiring_strategy">
                     <option value="Entry-Level">Entry-Level</option>
                     <option value="Balanced">Balanced</option>
                     <option value="Senior-Level">Senior-Level</option>
                 </select>
 
-                <label for="experience_level">Experience in Months</label>
-                <input type="number" id="experience_level" value="0" step="1">
+                <label >Experience in Months</label>
+                <input type="number" id="experience_level" value="0"  step="1">
                 <small>1 year = 12 months</small>
 
-                <label for="cutoff_score">Cutoff Score (%)</label>
+                <label>Cutoff Score (%)</label>
                 <input type="number" id="cutoff_score" value="70" min="40" max="90" step="5" required>
 
-                <label for="report_scope">Report Scope</label>
+
+                <label>Report Scope</label>
                 <select id="report_scope">
                     <option value="All Resumes">All Resumes</option>
                     <option value="Selected Resumes Only">Selected Only</option>
@@ -97,41 +102,45 @@
 
                 <button onclick="runAnalysis()" id="submit_btn">🚀 Run Screening</button>
                 <button class="action-btn" onclick="clearScreener()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Screener</button>
-                <button id="downloadBtn" class="hidden" onclick="downloadExcel()" style="background: #28a745; margin-top: 10px;">📥 Download Excel</button>
+                <button id="downloadBtn" class="hidden" onclick="downloadExcel()">📥 Download Excel</button>
+
             </aside>
 
             <div id="loading" class="hidden" style="display: none; text-align: center; margin-top: 20px;">
                 <div class="spinner"></div>
                 <h4 style="margin-bottom: 5px;">Loading up AI Models</h4>
-                <p style="font-size: 18px; color: #00c06d;">Cloud Server is processing! Please wait...</p>
+                <p style="font-size: 18px; color: #00c06d;">Cloud Server is loading ! Please Wait..
+                    
+                </p>
             </div>
 
-            <section class="content">
-                <div class="db-header" style="margin-top: 15px;">
-                    <h2 id="sc_h" style="margin: 0;">📄 Resume Analysis Report</h2>
-                    <div class="filter_div" style="display: flex; align-items: center; gap: 10px; margin: 0; width: auto;">
-                        <label for="filter" style="margin-top: 0; font-size: 1rem;">Filter: </label>
-                        <select id="filter" onchange="apply_filter()" style="width: auto; margin-top: 0; padding: 6px 12px; font-weight: bold; cursor: pointer;">
-                            <option value="all">All</option>
-                            <option value="selected">Selected</option>
-                            <option value="rejected">Rejected</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div id="screener_placeholder" class="empty-state">
-                    <div class="placeholder-icon">📂</div>
-                    <h2>Welcome to AI Resume Screener PRO</h2>
-                    <p>Get started by uploading candidate resumes and selecting a target job role.</p>
-                    <div class="instruction-box">
-                        <ul>
-                            <li><strong>Step 1:</strong> Select "Job Role" or paste a "Custom JD".</li>
-                            <li><strong>Step 2:</strong> Upload one or more resumes (.pdf or .docx).</li>
-                            <li><strong>Step 3:</strong> Click "Run Screening" to see AI-powered insights.</li>
-                        </ul>
-                    </div>
-                </div>
+            
+            <main class="content">
+            <h1 id="sc_h">📄 Resume Analysis Report</h1>
 
+            <div class="filter_div">
+                <label for="filter">Filter: </label>
+                <select  id="filter" onchange="apply_filter()">
+                    <option value="all">All</option>
+                    <option value="selected">Selected</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+            
+            <!-- <div id="loading" class="hidden">🤖 AI Engine is parsing data...</div> -->
+
+            <div id="screener_placeholder" class="empty-state">
+                <div class="placeholder-icon">📂</div>
+                <h2>Welcome to AI Resume Screener PRO</h2>
+                <p>Get started by uploading candidate resumes and selecting a target job role.</p>
+                <div class="instruction-box">
+                    <ul>
+                        <li><strong>Step 1:</strong> Select "Job Role" or paste a "Custom JD".</li>
+                        <li><strong>Step 2:</strong> Upload one or more resumes (.pdf or .docx).</li>
+                        <li><strong>Step 3:</strong> Click "Run Screening" to see AI-powered insights.</li>
+                    </ul>
+                </div>
+            </div>
                 <table id="resultsTable" class="hidden">
                     <thead>
                         <tr>
@@ -141,283 +150,288 @@
                             <th>Plagiarism Checker</th>
                             <th>Final Score</th>
                             <th>Skill Score</th>
+                            <!-- <th>Experience</th> -->
                             <th>Exp Years</th>
                             <th>JD Sim</th>
                             <th>Cert Score</th>
+                            <!-- <th>Format</th> -->
                             <th>Matched Skills</th>
                             <th>Missed Skills</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody"></tbody>
                 </table>
-            </section>
-        </div> 
-    </main> 
-
-
-    <main id="comparison" class="tabcontent">
+            </main>
+        </div> </div> 
+        
+        <!-- comparison tab start below -->
+        <div id="comparison" class="tabcontent">
         <div class="layout">
             <aside class="sidebar">
                 <h2>⚖️ Compare Candidates</h2>
 
-                <label for="fileA">Resume A (First Candidate)</label>
+                <label>Resume A (First Candidate)</label>
                 <div class="upload-box" style="margin-bottom: 15px;">
                     <input type="file" id="fileA" accept=".pdf,.docx">
                 </div>
 
-                <label for="fileB">Resume B (Second Candidate)</label>
+                <label>Resume B (Second Candidate)</label>
                 <div class="upload-box" style="margin-bottom: 15px;">
                     <input type="file" id="fileB" accept=".pdf,.docx">
                 </div>
 
-                <label for="comp_role">Job Role</label>
+                <label>Job Role</label>
                 <select id="comp_role">
-                    <option value="AI/ML Engineer">AI/ML Engineer</option>
-                    <option value="Software Engineer">Software Engineer</option>
-                    <option value="Data Analyst">Data Analyst</option>
-                    <option value="DevOps Engineer">DevOps Engineer</option>
-                    <option value="Frontend Developer">Frontend Developer</option>
-                    <option value="Backend Developer">Backend Developer</option>
-                    <option value="Full Stack Developer">Full Stack Developer</option>
-                    <option value="Data Engineer">Data Engineer</option>
-                    <option value="Cloud Engineer">Cloud Engineer</option>
-                    <option value="Cybersecurity Engineer">Cybersecurity Engineer</option>
-                    <option value="Mobile App Developer">Mobile App Developer</option>
+                        <option value="AI/ML Engineer">AI/ML Engineer</option>
+                        <option value="Software Engineer">Software Engineer</option>
+                        <option value="Data Analyst">Data Analyst</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Data Engineer">Data Engineer</option>
+                        <option value="Cloud Engineer">Cloud Engineer</option>
+                        <option value="Cybersecurity Engineer">Cybersecurity Engineer</option>
+                        <option value="Mobile App Developer">Mobile App Developer</option>
                 </select>
 
-                <label for="chart_type">Chart Visualization</label>
+                <label>Chart Visualization</label>
                 <select id="chart_type">
                     <option value="Bar">Bar Chart</option>
                     <option value="Line">Line Chart</option>
                 </select>
 
                 <button id="comp_submit_btn" onclick="runComparison()">⚔️ Compare Results</button>
-                <button class="action-btn" onclick="clearCompare()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Data</button>
+                <button class="action-btn" onclick="ClearCompare()" style="background: #a61818; margin-top: 10px;">🗑️ Clear </button>
             </aside>
             
             <div id="comp_loading" class="hidden" style="display: none; text-align: center; margin-top: 20px;">
                 <div class="spinner"></div>
-                <h4 style="margin-bottom: 5px;">Analyzing Candidates</h4>
-                <p style="font-size: 18px; color: #00c06d;">Getting data from the Backend. Please Wait!</p>
+                <h4 style="margin-bottom: 5px;">Loading up AI Models</h4>
+                <p style="font-size: 18px; color: #00c06d;"> Getting data from the Backend. Please Wait! 
+                    
+                </p>
             </div>
             
-            <section class="content">
-                <h1>📊 Head-to-Head Report</h1>
+            <main class="content">
+            <h1>📊 Head-to-Head Report</h1>
 
-                <div id="comp_placeholder" class="empty-state">
-                    <div class="placeholder-icon">⚖️</div>
-                    <h2>Ready for Comparison?</h2>
-                    <p>Upload two resumes in the sidebar to perform a side-by-side AI evaluation.</p>
-                    <div class="instruction-box">
-                        <ul>
-                            <li><strong>Candidate A:</strong> Primary benchmark resume.</li>
-                            <li><strong>Candidate B:</strong> Challenging/Second resume.</li>
-                            <li><strong>Insight:</strong> The AI will compare skills, experience, and JD similarity.</li>
-                        </ul>
-                    </div>
+            
+            <!-- <div id="comp_loading" class="hidden">🤖 Analyzing both candidates... Please wait.</div> -->
+
+            <div id="comp_placeholder" class="empty-state">
+                <div class="placeholder-icon">⚖️</div>
+                <h2>Ready for Comparison?</h2>
+                <p>Upload two resumes in the sidebar to perform a side-by-side AI evaluation.</p>
+                <div class="instruction-box">
+                    <ul>
+                        <li><strong>Candidate A:</strong> Primary benchmark resume.</li>
+                        <li><strong>Candidate B:</strong> Challenging/Second resume.</li>
+                        <li><strong>Insight:</strong> The AI will compare skills, experience, and JD similarity.</li>
+                    </ul>
                 </div>
+            </div>
 
-                <div id="comp_results_area" class="hidden">
-                    <div class="chart-box">
-                        <img id="comp_chart_img" alt="Comparison Graph" style="max-width: 100%; height: auto; border-radius: 8px;">
-                    </div>
-                    <table style="margin-top: 20px;">
-                        <thead>
-                            <tr>
+            <div id="comp_results_area" class="hidden">
+                <div class="chart-box">
+                    <img id="comp_chart_img" alt="Comparison Graph">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
                                 <th>Metric</th>
                                 <th id="th_name_a">Candidate A</th>
                                 <th id="th_name_b">Candidate B</th>
                             </tr>
                         </thead>
-                        <tbody id="comp_table_body"></tbody>
+                        <tbody id="comp_table_body">
+                        </tbody>
                     </table>
                 </div>
-            </section>
-        </div>
-    </main>
-
-
-    <main id="clustering" class="tabcontent">
-        <div class="layout">
-            <aside class="sidebar">
-                <div class="sidebar-header">
-                    <h2>AI Clustering</h2>
-                </div>
-                
-                <div class="info-card">
-                    <p>This tab uses <strong>K-Means Unsupervised Learning</strong> to mathematically group candidates based on Skill Score and Experience.</p>
-                </div>
-
-                <button class="action-btn" onclick="runClustering()">🔄 Refresh Clusters</button>
-                <button class="action-btn" onclick="clearClustering()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Map</button>
-
-                <div class="legend-box" style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.05); border-radius: 8px;">
-                    <label style="font-size: 1rem; margin-bottom: 10px; display: block;">Cluster Legend</label>
-                    <div class="legend-item" style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                        <span class="dot green" style="background: #10b981; width: 12px; height: 12px; border-radius: 50%; display: inline-block;"></span>
-                        <div class="legend-text"><strong>🟢 Cluster 1: Top Talent</strong></div>
-                    </div>
-                    <div class="legend-item" style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                        <span class="dot yellow" style="background: #f59e0b; width: 12px; height: 12px; border-radius: 50%; display: inline-block;"></span>
-                        <div class="legend-text"><strong>🟡 Cluster 2: Mid-Level</strong></div>
-                    </div>
-                    <div class="legend-item" style="display: flex; align-items: center; gap: 10px;">
-                        <span class="dot red" style="background: #ef4444; width: 12px; height: 12px; border-radius: 50%; display: inline-block;"></span>
-                        <div class="legend-text"><strong>🔴 Cluster 3: Underqualified</strong></div>
-                    </div>
-                </div>
-            </aside>
-
-            <section class="content">
-                <div class="chart-container">
-                    <header class="chart-header">
-                        <h1 style="margin: 0;">Talent Cluster Map</h1>
-                        <span class="status-pill">ML Engine Active</span>
-                    </header>
-
-                    <div class="image-display-box">
-                        <img id="cluster_chart_img" src="" alt="AI Cluster Map" style="display: none; max-width: 100%; height: auto;">
-                        
-                        <div id="cluster_placeholder" class="empty-state">
-                            <div class="pulse-icon" style="font-size: 3rem;">📊</div>
-                            <h3>No Data Available</h3>
-                            <p>Run a full screening first, then click "Refresh Clusters" to see the ML grouping.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
-
-
-    <main id="salary" class="tabcontent">
-        <div class="layout">
-            <aside class="sidebar">
-                <div class="sidebar-header">
-                    <span class="icon" style="font-size: 1.5rem;">💰</span>
-                    <h2 style="display: inline-block; margin-left: 10px;">Salary Tool</h2>
-                </div>
-                <div class="info-card" style="margin-bottom: 20px;">
-                    <p>Calculates individual market value and total hiring budget using <strong>Linear Regression</strong>.</p>
-                </div>
-                <button class="action-btn clear-btn" onclick="clearSalaryDashboard()">🗑️ Clear Dashboard</button>
-            </aside>
-
-            <section class="content">
-                <header class="dashboard-header" style="margin-bottom: 20px;">
-                    <div class="header-main">
-                        <h1 style="margin: 0;">💰 Hiring Budget Dashboard</h1>
-                        <p style="color: gray; margin-top: 5px;">Select candidates to calculate combined budget estimates.</p>
-                    </div>
-                </header>
-
-                <div class="budget-card">
-                    <div class="selection-control">
-                        <div id="candidateCheckboxContainer" class="checkbox-grid">
-                            <p class="placeholder-text">Run a screening to see selected candidates.</p>
-                        </div>
-                        
-                        <div class="btn-group" style="margin-top: 15px;">
-                            <button class="secondary-btn" onclick="toggleAllCheckboxes(true)">Select All</button>
-                            <button class="secondary-btn" onclick="toggleAllCheckboxes(false)">Deselect All</button>
-                        </div>
-                    </div>
-
-                    <div id="totalBudgetDisplay" class="summary-box">
-                        <p id="budgetText" class="summary-label">Total Estimated Budget for 0 Candidates</p>
-                        <h2 id="budgetRange" class="budget-value">₹0 - ₹0</h2>
-                    </div>
-                </div>
-            </section>
-        </div>
-    </main>
-
-
-    <main id="settings" class="tabcontent">
-        <div class="layout">
-            <aside class="settings-sidebar">
-                <div class="sidebar-group">
-                    <h2>🎨 Theme</h2>
-                    <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Light Mode</button>
-                </div>
-
-                <div class="sidebar-group">
-                    <h2>⚡ Filter View</h2>
-                    <select id="filter_setting" onchange="apply_filter_setting()" style="width: 100%;">
-                        <option value="all">All</option>
-                        <option value="selected">Selected</option>
-                        <option value="rejected">Rejected</option>
-                    </select>
-                </div>
-
-                <div class="sidebar-group">
-                    <h2>🔍 Search Records</h2>
-                    <input type="text" id="dbSearchInput" placeholder="Search by name..." onkeyup="filterDatabaseRecords()" class="sidebar-search" style="font-size: 1rem; padding: 10px;">
-                </div>
-
-                <div class="sidebar-group">
-                    <h2>⚠️ Data Control</h2>
-                    <button id="clearDbBtn" class="action-btn" onclick="clearDatabase()" style="background: #ef4444; width: 100%; margin-left: 0;">🗑️ Wipe Database</button>
-                    <p class="warning-text" style="color: #ef4444; font-size: 0.8rem; margin-top: 5px; text-align: center;">This action is permanent.</p>
-                </div>
-            </aside>
-
-            <section class="settings-main">
-                <div class="db-header">
-                    <h2 style="margin: 0;">🗄️ Historical Database Records</h2>
-                    <span id="recordCount" class="badge" style="background: #3b82f6; color: white; padding: 5px 10px; border-radius: 12px; font-size: 0.9rem;">0 Records Found</span>
-                </div>
-                
-                <div class="db-table-container">
-                    <table id="dbHistoryTable">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Decision</th>
-                                <th>Score</th>
-                                <th>Date</th>
-                                <th>Time</th>
-                            </tr>
-                        </thead>
-                        <tbody id="dbTableBody">
-                            </tbody>
-                    </table>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <div id="resumeModal" class="modal-overlay hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div>
-                    <h2 id="modalName">Candidate Name</h2>
-                    <p id="modalStatus" class="modal-subtitle">AI Score: 0%</p>
-                </div>
-                <button class="close-modal-btn" onclick="closePreviewModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div id="resumePreviewBox" class="preview-box">
-                    <p style="text-align: center; color: gray; margin-top: 50px;">Loading resume preview...</p>
-                </div>
-            </div>
+            </main>
         </div>
     </div>
 
-    <footer>
-        <div class="footer-content">
-            <p>🚀 <strong>Advanced AI Resume Screener PRO</strong> &copy; 2026</p>
-            <p>Engineered by <strong>Mohd Altamash</strong> | Built with Python, FastAPI & Vanilla JS</p>
-            <div class="footer-links">
-                <a href="https://github.com/altamash8986" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/mohd-altamash-0997592a6/" target="_blank">LinkedIn</a>
-                <a href="https://leetcode.com/u/2UQURK8wKq/" target="_blank">LeetCode</a>
-                <a href="mailto:mohdaltamash37986@gmail.com">Email</a>
-            </div>
-        </div>
-    </footer>
 
+<!-- clustering tab start below  -->
+<div id="clustering" class="tabcontent">
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                
+                <h2>AI Clustering</h2>
+            </div>
+            
+            <div class="info-card">
+                <p>This tab uses <strong>K-Means Unsupervised Learning</strong> to mathematically group candidates based on Skill Score and Experience.</p>
+            </div>
+
+            <button class="action-btn" onclick="runClustering()">🔄 Refresh Clusters</button>
+            <button class="action-btn" onclick="clearClustering()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Map</button>
+
+            <div class="legend-box">
+                <label>Cluster Legend</label>
+                <div class="legend-item">
+                    <span class="dot green"></span>
+                    <div class="legend-text"><strong>🟢 Cluster 1: Top Talent</strong></div>
+                </div>
+                <div class="legend-item">
+                    <span class="dot yellow"></span>
+                    <div class="legend-text"><strong>🟡 Cluster 2: Mid-Level</strong></div>
+                </div>
+                <div class="legend-item">
+                    <span class="dot red"></span>
+                    <div class="legend-text"><strong>🔴 Cluster 3: Underqualified</strong></div>
+                </div>
+            </div>
+            
+        </aside>
+
+        <main class="content">
+            <div class="chart-container">
+                <header class="chart-header">
+                    <h1>Talent Cluster Map</h1>
+                    <span class="status-pill">ML Engine Active</span>
+                </header>
+
+                <div class="image-display-box">
+                    <img id="cluster_chart_img" src="" alt="AI Cluster Map">
+                    
+                    <div id="cluster_placeholder" class="empty-state">
+                        <div class="pulse-icon">📊</div>
+                        <h3>No Data Available</h3>
+                        <p>Run a full screening first, then click "Refresh Clusters" to see the ML grouping.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Salary Tab -->
+
+<div id="salary" class="tabcontent">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="icon">💰</span>
+                <h2>Salary Tool</h2>
+            </div>
+            <div class="info-card">
+                <p>Calculates individual market value and total hiring budget using <strong>Linear Regression</strong>.</p>
+            </div>
+            <button class="action-btn clear-btn" onclick="clearSalaryDashboard()">🗑️ Clear All Data</button>
+        </aside>
+
+        <main class="content">
+            <header class="dashboard-header">
+                <div class="header-main">
+                    <h1>💰 Hiring Budget Dashboard</h1>
+                    <p>Select candidates to calculate combined budget estimates.</p>
+                </div>
+            </header>
+
+            <div class="budget-card">
+                <div class="selection-control">
+                    <div id="candidateCheckboxContainer" class="checkbox-grid">
+                        <p class="placeholder-text">Run a screening to see selected candidates.</p>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="secondary-btn" onclick="toggleAllCheckboxes(true)">Select All</button>
+                        <button class="secondary-btn" onclick="toggleAllCheckboxes(false)">Deselect All</button>
+                    </div>
+                </div>
+
+                <div id="totalBudgetDisplay" class="summary-box">
+                    <p id="budgetText" class="summary-label">Total Estimated Budget for 0 Candidates</p>
+                    <h2 id="budgetRange" class="budget-value">₹0 - ₹0</h2>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- settings and more tab -->
+<div id="settings" class="tabcontent">
+    <div class="layout">
+
+        <aside class="settings-sidebar">
+            <div class="sidebar-group">
+                <h2>🎨 Theme</h2>
+                <button id="themeToggle" class="btn-secondary" onclick="toggleTheme()">☀️ Light Mode</button>
+            </div>
+
+              <div class="sidebar-group">
+                <h2>⚡ Filter</h2>
+                <select id="filter_setting" onchange="apply_filter_setting()">
+                    <option value="all">All</option>
+                    <option value="selected">Selected</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+               <div class="sidebar-group">
+                <h2>🔍 Search Records</h2>
+                <input type="text" id="dbSearchInput" 
+               placeholder="Search by name..." 
+               onkeyup="filterDatabaseRecords()" 
+               class="sidebar-search">
+             </div>
+
+            <div class="sidebar-group">
+                <h2>⚠️ Data Control</h2>
+                <button id="clearDbBtn" class="btn-danger" onclick="clearDatabase()">🗑️ Wipe Database</button>
+                <p class="warning-text">This action is permanent.</p>
+            </div>
+        
+         
+        </aside>
+
+        <main class="settings-main">
+            <div class="db-header">
+                <h1>🗄️ Database Records</h1>
+
+              
+                <span id="recordCount" class="badge">0 Records Found</span>
+            </div>
+            
+            <div class="db-table-container">
+                <table id="dbHistoryTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Decision</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                        
+                        </tr>
+                    </thead>
+                    <tbody id="dbTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+    <footer>
+    <div class="footer-content">
+        <p>🚀 <strong>Advanced AI Resume Screener</strong> &copy; 2026</p>
+        <p>Engineered by <strong>Mohd Altamash</strong> | Built with Python, FastAPI & JS</p>
+        <div class="footer-links">
+            <a href="https://github.com/altamash8986" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/mohd-altamash-0997592a6/" target="_blank">LinkedIn</a>
+            <a href="https://leetcode.com/u/2UQURK8wKq/" target="_blank">LeetCode</a>
+            <a href="mailto:mohdaltamash37986@gmail.com">Email</a>
+        </div>
+    </div>
+</footer>
     <script src="index.js"></script>
 </body>
-</html>
+
+
+
+
+
