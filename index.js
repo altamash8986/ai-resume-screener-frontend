@@ -64,15 +64,38 @@ function toggleMode() {
     jdDiv.classList.toggle("hidden", isRoleMode);
 }
 
-// File Input Handler (Buffer System)
+// File Input Handler (Buffer System with Duplicate Check)
 const resumeFilesInput = document.getElementById("resumeFiles");
 if (resumeFilesInput) {
     resumeFilesInput.addEventListener("change", function(e) {
+        let addedCount = 0;
+        let duplicateCount = 0;
+
         for(let i = 0; i < e.target.files.length; i++) {
-            file_buffer.items.add(e.target.files[i]);
+            const newFile = e.target.files[i];
+            let isDuplicate = false;
+            
+            for(let j = 0; j < file_buffer.files.length; j++){
+                if(file_buffer.files[j].name === newFile.name){
+                    isDuplicate = true;
+                    break;
+                }   
+            }
+        
+            if(!isDuplicate){
+                file_buffer.items.add(newFile);
+                addedCount++;
+            } else {
+                duplicateCount++; // <-- Fixed this line!
+            }         
         }
+        
         this.files = file_buffer.files;
-        // window.alert(`Total files ready: ${this.files.length}`);
+        
+        Optional: 
+        if (duplicateCount > 0) {
+            window.alert(`Added ${addedCount} files. Skipped ${duplicateCount} duplicates.`);
+        }
     });
 }
 
