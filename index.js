@@ -57,7 +57,7 @@ document.getElementById("resumeFiles").addEventListener("change",function(e){
     }
     this.files = file_buffer.files;
 
-    window.alert(`Total files ready: ${this.files.length}`)
+    // window.alert(`Total files ready: ${this.files.length}`)
 })
 
 // ======================================================
