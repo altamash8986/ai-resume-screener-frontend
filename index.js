@@ -72,7 +72,7 @@ if (resumeFilesInput) {
             file_buffer.items.add(e.target.files[i]);
         }
         this.files = file_buffer.files;
-        window.alert(`Total files ready: ${this.files.length}`);
+        // window.alert(`Total files ready: ${this.files.length}`);
     });
 }
 
