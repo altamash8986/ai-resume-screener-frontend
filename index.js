@@ -168,7 +168,7 @@ function renderResults(data) {
         let authColor = "#10b981";
         let authWeight = "normal";
 
-        if (row.Authenticity.includes("AI Generated")){
+        if (row.Authenticity.includes("AI Generated") || row.Authenticity.includes("Invalid Document")){
             authColor = "#ef4444";
             authWeight = "bold";
         }
