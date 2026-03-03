@@ -616,6 +616,12 @@ function clearScreener() {
         document.getElementById("resultsTable").classList.add("hidden");
         globalScreeningResults = []; 
         excelData = "";
+        
+        // ADD THIS: Empty the file shopping cart!
+        file_buffer.items.clear(); 
+        
+        // (Optional but recommended) Reset the HTML input text so it doesn't say "14 files selected"
+        document.getElementById("resumeFiles").value = "";
     }
 }
 
