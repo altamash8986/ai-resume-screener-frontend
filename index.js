@@ -9,6 +9,8 @@ let salaryPool = [];             // Cache for salary predictions
 // 2. NAVIGATION & THEME LOGIC
 // ======================================================
 
+const file_buffer = new DataTransfer();
+
 function toggleTheme() {
     const body = document.body;
     const themeBtn = document.getElementById("themeToggle");
@@ -49,6 +51,14 @@ function toggleMode() {
 }
 
 
+document.getElementById("resumeFiles").addEventListener("change",function(e){
+    for(let i =0;i<e.target.files.length;i++){
+        file_buffer.items.add(e.target.files[i])
+    }
+    this.files = file_buffer.files;
+
+    window.alert(`Total files ready: ${this.files.length}`)
+})
 
 // ======================================================
 // 3. FEATURE: AI SCREENER (SUPERVISED NLP)
@@ -199,6 +209,8 @@ function renderResults(data) {
         document.getElementById("downloadBtn").classList.remove("hidden");
     }
 }
+
+
 // ======================================================
 // 2. Database history load
 // ======================================================
