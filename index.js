@@ -315,7 +315,6 @@ async function runComparison() {
     const fileA = document.getElementById("fileA").files[0];
     const fileB = document.getElementById("fileB").files[0];
 
-
     if (!fileA || !fileB) {
         if (comp_loading) {
             comp_loading.classList.add("hidden");
@@ -346,7 +345,8 @@ async function runComparison() {
     
         window.alert("⚠️ Please select two different candidates to compare.");
         return; 
-    }}
+    }
+
     const formData = new FormData();
     formData.append("file_a", fileA);
     formData.append("file_b", fileB);
@@ -360,13 +360,11 @@ async function runComparison() {
             body: formData
         });
         
-        
         if (!response.ok) {
             const error_data = await response.json();
             window.alert("❌ Comparison Failed: " + error_data.detail);
             return; 
         }
-        
         
         const data = await response.json();
         renderComparison(data);
@@ -380,7 +378,6 @@ async function runComparison() {
             placeholder.style.display = "flex";
         }
     } finally {
-        
         if (comp_loading) {
             comp_loading.classList.add("hidden");
             comp_loading.style.display = "none";
@@ -390,6 +387,7 @@ async function runComparison() {
             comp_submit_btn.innerText = "⚖️ Compare Resumes";
         }
     }
+}
 
 function renderComparison(data) {
     document.getElementById("comp_chart_img").src = "data:image/png;base64," + data.chart_base64;
@@ -655,15 +653,16 @@ function apply_filter() {
     const rows = document.querySelectorAll("#tableBody tr");
 
     rows.forEach(row => {
-        const decision_text = row.cells[2].innerText.toLowerCase();
-        if(filter_val === "all" || decision_text.includes(filter_val)) {
-            row.style.display = "";
-        } else {
-            row.style.display = "none";
+        if (row.cells && row.cells.length > 2) { 
+            const decision_text = row.cells[2].innerText.toLowerCase();
+            if(filter_val === "all" || decision_text.includes(filter_val)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
         }
     });
 }
-
 function apply_filter_setting() {
     const filter_val_setting = document.getElementById("filter_setting").value.toLowerCase();
     const rows = document.querySelectorAll("#dbTableBody tr");
