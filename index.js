@@ -92,7 +92,7 @@ if (resumeFilesInput) {
         
         this.files = file_buffer.files;
         
-        Optional: 
+        // Optional: 
         if (duplicateCount > 0) {
             window.alert(`Added ${addedCount} files. Skipped ${duplicateCount} duplicates.`);
         }
@@ -343,10 +343,10 @@ async function runComparison() {
             comp_submit_btn.disabled = false;
             comp_submit_btn.innerText = "⚖️ Compare Resumes";
         }
-        
+    
         window.alert("⚠️ Please select two different candidates to compare.");
         return; 
-    }
+    }}
     const formData = new FormData();
     formData.append("file_a", fileA);
     formData.append("file_b", fileB);
@@ -359,6 +359,7 @@ async function runComparison() {
             method: "POST",
             body: formData
         });
+        
         
         if (!response.ok) {
             const error_data = await response.json();
@@ -667,12 +668,13 @@ function apply_filter_setting() {
     const filter_val_setting = document.getElementById("filter_setting").value.toLowerCase();
     const rows = document.querySelectorAll("#dbTableBody tr");
 
-    rows.forEach(row => {
+    rows.forEach(row => { 
+        if(row.cells && row.cells.length>2){
         const decision_text_setting = row.cells[2].innerText.toLowerCase();
         if(filter_val_setting === "all" || decision_text_setting.includes(filter_val_setting)) {
             row.style.display = "";
         } else {
             row.style.display = "none";
-        }
+        }}
     });
 }
