@@ -314,11 +314,7 @@ async function runComparison() {
 
     const fileA = document.getElementById("fileA").files[0];
     const fileB = document.getElementById("fileB").files[0];
-    
-     if(fileA && fileB && fileA.name ===fileB.name){
-            window.alert("Please select two different candidates")
-            return;
-        }
+
 
     if (!fileA || !fileB) {
         if (comp_loading) {
@@ -333,10 +329,24 @@ async function runComparison() {
             placeholder.classList.remove("hidden");
             placeholder.style.display = "flex";
         }
-       
-        return alert("Please upload BOTH resumes to compare.");
+        
+        window.alert("Please upload BOTH resumes to compare.");
+        return; 
     }
 
+    if (fileA.name === fileB.name) {
+        if (comp_loading) {
+            comp_loading.classList.add("hidden");
+            comp_loading.style.display = "none";
+        }
+        if (comp_submit_btn) {
+            comp_submit_btn.disabled = false;
+            comp_submit_btn.innerText = "⚖️ Compare Resumes";
+        }
+        
+        window.alert("⚠️ Please select two different candidates to compare.");
+        return; 
+    }
     const formData = new FormData();
     formData.append("file_a", fileA);
     formData.append("file_b", fileB);
