@@ -328,6 +328,9 @@ async function runComparison() {
             placeholder.classList.remove("hidden");
             placeholder.style.display = "flex";
         }
+        if(fileA==fileB){
+            return alert("Please upload different files to compare.")
+        }
         return alert("Please upload BOTH resumes to compare.");
     }
 
