@@ -315,6 +315,7 @@ async function runComparison() {
     const fileA = document.getElementById("fileA").files[0];
     const fileB = document.getElementById("fileB").files[0];
     
+
     if (!fileA || !fileB) {
         if (comp_loading) {
             comp_loading.classList.add("hidden");
@@ -328,8 +329,9 @@ async function runComparison() {
             placeholder.classList.remove("hidden");
             placeholder.style.display = "flex";
         }
-        if(fileA==fileB){
-            return alert("Please upload different files to compare.")
+        if(fileA && fileB && fileA.name ===fileB.name){
+            window.alert("Please select two different candidates")
+            return;
         }
         return alert("Please upload BOTH resumes to compare.");
     }
