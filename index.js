@@ -354,22 +354,32 @@ async function runComparison() {
     formData.append("chart_type", document.getElementById("chart_type").value);
     formData.append("input_mode", "Use Job Role");
 
-    try {
+   try {
         const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/comparison", {
             method: "POST",
             body: formData
         });
+        
+        if (!response.ok) {
+            const error_data = await response.json();
+            window.alert("❌ Comparison Failed: " + error_data.detail);
+            return; 
+        }
+        
+        
         const data = await response.json();
-
         renderComparison(data);
         resultsArea.classList.remove("hidden");
+        
     } catch (error) {
+        console.error(error);
         alert("Error connecting to backend.");
         if (placeholder) {
             placeholder.classList.remove("hidden");
             placeholder.style.display = "flex";
         }
     } finally {
+        
         if (comp_loading) {
             comp_loading.classList.add("hidden");
             comp_loading.style.display = "none";
@@ -379,7 +389,6 @@ async function runComparison() {
             comp_submit_btn.innerText = "⚖️ Compare Resumes";
         }
     }
-}
 
 function renderComparison(data) {
     document.getElementById("comp_chart_img").src = "data:image/png;base64," + data.chart_base64;
