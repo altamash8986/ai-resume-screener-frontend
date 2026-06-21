@@ -180,7 +180,7 @@ async function runAnalysis() {
 
     // 4. API Request
     try {
-        const response = await fetch("https://altamash007/ai_resume_screener_backend.hf.space/analyze", {
+        const response = await fetch("https://huggingface.co/spaces/altamash007/ai_resume_screener_backend/analyze", {
             method: "POST",
             body: formData
         });
