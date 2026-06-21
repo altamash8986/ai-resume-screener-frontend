@@ -24,7 +24,7 @@ body.dark-mode {
     --layout-border: #3a4a62;  /* Soft dark layout border */
 }
 
-/* =========================================
+/*
    2. BASE STYLES & LAYOUT
 ========================================= */
 body { 
@@ -67,7 +67,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 
 /* =========================================
    3. HEADER STYLES
-========================================= */
+ */
 .main-header {
     background-color: #1f2937; /* Dark Navy theme stays the same in both modes */
     color: #ffffff;
@@ -156,7 +156,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     border: 2px solid #ffffff;
 }
 
-/* =========================================
+/* ***************************************
    4. TABS
 ========================================= */
 .tab {
@@ -261,7 +261,7 @@ button:hover { background: #0056b3; }
 
 /* =========================================
    6. TABLES & PROGRESS BARS
-========================================= */
+-------------------------------------------- */
 table { 
     width: 100%;  
     border-collapse: collapse; 
@@ -432,7 +432,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 }
 
 .budget-value {
-    color: #3b82f6; /* Professional blue */
+    color: #3b82f6; 
     font-size: 2.8rem;
     font-weight: 800;
     margin: 0;
@@ -572,7 +572,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 .layout {
     display: flex;
     gap: 20px;
-    height: auto; /* Adjust based on your viewport */
+    height: auto; 
     padding: 20px;
     border: 1px solid var(--layout-border);
     transition: border-color 0.3;
@@ -580,7 +580,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 
 /* Sidebar Styling */
 .settings-sidebar {
-    flex: 0 0 280px; /* Fixed width sidebar */
+    flex: 0 0 280px; 
     background: var(--bg-sidebar);
     padding: 20px;
     border-radius: 12px;
@@ -647,7 +647,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 
 /* Creates a visual break between different screening sessions */
 .batch-separator {
-    border-top: 3px solid #3b82f6 !important; /* Blue line to show new session */
+    border-top: 3px solid #3b82f6 !important; 
     margin-top: 15px;
     
 }

@@ -86,7 +86,7 @@ if (resumeFilesInput) {
                 file_buffer.items.add(newFile);
                 addedCount++;
             } else {
-                duplicateCount++; // <-- Fixed this line!
+                duplicateCount++; 
             }         
         }
         
@@ -180,7 +180,7 @@ async function runAnalysis() {
 
     // 4. API Request
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/analyze", {
+        const response = await fetch("https://altamash007-ai_resume_screener_backend.hf.space/analyze", {
             method: "POST",
             body: formData
         });
@@ -355,7 +355,7 @@ async function runComparison() {
     formData.append("input_mode", "Use Job Role");
 
    try {
-        const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/comparison", {
+        const response = await fetch("https://altamash007-ai_resume_screener_backend.hf.space/comparison", {
             method: "POST",
             body: formData
         });
@@ -450,7 +450,7 @@ async function runClustering() {
     img.style.display = "none";
 
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/get_clusters", {
+        const response = await fetch("https://altamash007-ai_resume_screener_backend.hf.space/get_clusters", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(globalScreeningResults)
@@ -498,7 +498,7 @@ async function renderSalaryData() {
     container.innerHTML = "<p>🤖 Calculating market values...</p>";
 
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/salary", {
+        const response = await fetch("https://altamash007-ai_resume_screener_backend.hf.space/salary", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(selectedCandidates)
@@ -572,7 +572,7 @@ async function loadDatabaseHistory() {
     let lastTimeFull = "";
 
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/history");
+        const response = await fetch("https://altamash007-ai_resume_screener_backend.hf.space/history");
         const data = await response.json();
 
         if (recordCountElement) {
@@ -636,7 +636,7 @@ async function clearDatabase() {
     if(!confirm("Are you sure you want to permanently delete all saved records?")) return;
     
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-api.hf.space/clear_history", { method: "DELETE" });
+        const response = await fetch("https://altamash007-ai_resume_screener_backend.hf.space/clear_history", { method: "DELETE" });
 
         if(response.ok) {
             alert("Database has been deleted");
