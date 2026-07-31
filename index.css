@@ -156,6 +156,11 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     border: 2px solid #ffffff;
 }
 
+#exp_fmt{
+    color:red;
+    
+}
+
 /* ***************************************
    4. TABS
 ========================================= */
@@ -227,6 +232,7 @@ select, input[type="number"], textarea {
     border-radius: 10px; 
     cursor: pointer; 
 }
+
 #resumeFiles { cursor: pointer; }
 
 button { 

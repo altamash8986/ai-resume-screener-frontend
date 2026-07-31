@@ -57,6 +57,8 @@
                     <label>Job Role</label>
                     <select id="role">
                         <option value="AI/ML Engineer">AI/ML Engineer</option>
+                        <option value="GenAI Engineer">GenAI Engineer</option>
+                        <option value="AI Product Analyst">AI Product Analyst</option>
                         <option value="Software Engineer">Software Engineer</option>
                         <option value="Data Analyst">Data Analyst</option>
                         <option value="DevOps Engineer">DevOps Engineer</option>
@@ -67,6 +69,11 @@
                         <option value="Cloud Engineer">Cloud Engineer</option>
                         <option value="Cybersecurity Engineer">Cybersecurity Engineer</option>
                         <option value="Mobile App Developer">Mobile App Developer</option>
+                        <option value="QA / Test Engineer">QA and Test Engineer</option>
+                        <option value="Prompt Engineer">Prompt Engineer</option>
+                        <option value="MLOps Engineer">MLOps Engineer</option>
+                        <option value="Business Analyst">Business Analyst</option>
+                        <option value="IT Support Engineer">IT Support Engineer</option>
                     </select>
                 </div>
 
@@ -84,7 +91,7 @@
 
                 <label >Experience in Months</label>
                 <input type="number" id="experience_level" value="0"  step="1">
-                <small>1 year = 12 months</small>
+                <small id="exp_fmt">1 year = 12 months</small>
 
                 <label>Cutoff Score (%)</label>
                 <input type="number" id="cutoff_score" value="70" min="40" max="90" step="5" required>
@@ -96,8 +103,9 @@
                     <option value="Selected Resumes Only">Selected Only</option>
                 </select>
 
-                <div class="upload-box">
-                    <input type="file" id="resumeFiles" accept=".pdf,.docx" multiple>
+                <label id="upload-box-text">Upload Files Below</label>
+                <div class="upload-box">  
+                    <input type="file" id="resumeFiles" accept=".pdf,.docx" multiple > 
                 </div>
 
                 <button onclick="runAnalysis()" id="submit_btn">🚀 Run Screening</button>
@@ -147,8 +155,8 @@
                             <th>S.No</th>
                             <th>Resume</th>
                             <th>Decision</th>
+                             <th>Final Score Decision</th>
                             <th>Plagiarism Checker</th>
-                            <th>Final Score</th>
                             <th>Skill Score</th>
                             <!-- <th>Experience</th> -->
                             <th>Exp Years</th>
