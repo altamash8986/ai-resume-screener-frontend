@@ -193,8 +193,9 @@ async function runAnalysis() {
         renderResults(data);
         resultsTable.classList.remove("hidden");
 
+
     } catch (error) {
-        alert("Failed to connect to backend server.");
+        alert("Check Given Inputs  -> failed to connect.");
         if (placeholder) {
             placeholder.classList.remove("hidden");
             placeholder.style.display = "flex";
