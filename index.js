@@ -255,8 +255,9 @@ function renderResults(data) {
             <td><strong>${index + 1}</strong></td>
             <td><strong>${row.Resume}</strong></td>
             <td style=font-weight:bold>${row.Decision}</td>
-             ${createProgressCell(row["Final Score"])}
             <td style="color: ${authColor}; font-weight: ${authWeight};">${row.Authenticity}</td>
+            ${createProgressCell(row["Final Score"])}
+     
             <td>${row.skill_score}%</td>
             <td>${row.experience_years}</td>
             <td>${row.jd_sim}%</td>

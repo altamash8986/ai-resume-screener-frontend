@@ -69,6 +69,10 @@
                         <option value="Cloud Engineer">Cloud Engineer</option>
                         <option value="Cybersecurity Engineer">Cybersecurity Engineer</option>
                         <option value="Mobile App Developer">Mobile App Developer</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="IOS Developer">IOS Developer</option>
+                        <option value="Game Developer">Game Developer</option>
                         <option value="QA / Test Engineer">QA and Test Engineer</option>
                         <option value="Prompt Engineer">Prompt Engineer</option>
                         <option value="MLOps Engineer">MLOps Engineer</option>
@@ -97,19 +101,21 @@
                 <input type="number" id="cutoff_score" value="70" min="40" max="90" step="5" required>
 
 
+                <label id="upload-box-text">Upload Files Below</label>
+                <div class="upload-box">  
+                    <input type="file" id="resumeFiles" accept=".pdf,.docx" multiple > 
+                </div>
+
+                
+                <button onclick="runAnalysis()" id="submit_btn">🚀 Run Screening</button>
+                <button class="action-btn" onclick="clearScreener()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Screener</button>
+
                 <label>Report Scope</label>
                 <select id="report_scope">
                     <option value="All Resumes">All Resumes</option>
                     <option value="Selected Resumes Only">Selected Only</option>
                 </select>
 
-                <label id="upload-box-text">Upload Files Below</label>
-                <div class="upload-box">  
-                    <input type="file" id="resumeFiles" accept=".pdf,.docx" multiple > 
-                </div>
-
-                <button onclick="runAnalysis()" id="submit_btn">🚀 Run Screening</button>
-                <button class="action-btn" onclick="clearScreener()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Screener</button>
                 <button id="downloadBtn" class="hidden" onclick="downloadExcel()">📥 Download Excel</button>
 
             </aside>
@@ -137,7 +143,9 @@
             
      
             <div id="screener_placeholder" class="empty-state">
+                <h1>First Time it takes time to load because 'Hugging Face Backend is Starting'</h1>
                 <div class="placeholder-icon">📂</div>
+            
                 <h2>Welcome to AI Resume Screener PRO</h2>
                 <p>Get started by uploading candidate resumes and selecting a target job role.</p>
                 <div class="instruction-box">
@@ -149,14 +157,17 @@
                     </ul>
                 </div>
             </div>
+
+
                 <table id="resultsTable" class="hidden">
                     <thead>
                         <tr>
                             <th>S.No</th>
                             <th>Resume</th>
                             <th>Decision</th>
-                             <th>Final Score Decision</th>
                             <th>Plagiarism Checker</th>
+                            <th>Final Score Decision</th>
+                           
                             <th>Skill Score</th>
                             <!-- <th>Experience</th> -->
                             <th>Exp Years</th>
@@ -194,6 +205,8 @@
                 <label>Job Role</label>
                 <select id="comp_role">
                         <option value="AI/ML Engineer">AI/ML Engineer</option>
+                        <option value="GenAI Engineer">GenAI Engineer</option>
+                        <option value="AI Product Analyst">AI Product Analyst</option>
                         <option value="Software Engineer">Software Engineer</option>
                         <option value="Data Analyst">Data Analyst</option>
                         <option value="DevOps Engineer">DevOps Engineer</option>
@@ -204,6 +217,15 @@
                         <option value="Cloud Engineer">Cloud Engineer</option>
                         <option value="Cybersecurity Engineer">Cybersecurity Engineer</option>
                         <option value="Mobile App Developer">Mobile App Developer</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="IOS Developer">IOS Developer</option>
+                        <option value="Game Developer">Game Developer</option>
+                        <option value="QA / Test Engineer">QA and Test Engineer</option>
+                        <option value="Prompt Engineer">Prompt Engineer</option>
+                        <option value="MLOps Engineer">MLOps Engineer</option>
+                        <option value="Business Analyst">Business Analyst</option>
+                        <option value="IT Support Engineer">IT Support Engineer</option>
                 </select>
 
                 <label>Chart Visualization</label>
