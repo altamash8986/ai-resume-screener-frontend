@@ -483,7 +483,7 @@ async function renderSalaryData() {
 
 
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/", {
+        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/salary", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(selectedCandidates)
