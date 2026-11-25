@@ -37,8 +37,8 @@ body {
 
 .layout { 
     display: flex;  
-    padding-top: 0px; 
-    margin-top: 0; 
+    padding-top: 4px; 
+    margin-top: 5px; 
     border: 1px solid var(--layout-border); 
     transition: border-color 0.3s;
     
@@ -69,7 +69,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
    3. HEADER STYLES
  */
 .main-header {
-    background-color: #1f2937; /* Dark Navy theme stays the same in both modes */
+    background-color: #1f2937; 
     color: #ffffff;
     display: flex;
     justify-content: space-between;
@@ -157,7 +157,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 }
 
 #exp_fmt{
-    color:red;
+    color:rgb(255, 0, 0);
     
 }
 
@@ -209,8 +209,8 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 }
 
 /* =========================================
-   5. SIDEBAR FORMS & BUTTONS
-========================================= */
+ SIDEBAR FORMS & BUTTONS
+ */
 label { display: block; margin-top: 10px; font-weight: bold; font-size: 1.2rem; }
 
 select, input[type="number"], textarea { 
@@ -249,7 +249,7 @@ button {
 button:hover { background: #0056b3; }
 #downloadBtn { background: #28a745; }
 
-/* THEME TOGGLE BUTTON */
+/* theme btn */
 .theme-btn {
     background-color: var(--bg-body);
     color: var(--text-main);
@@ -298,11 +298,8 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 }
 
 
-/* =========================================
-   7.  CLUSTERING 
-========================================= */
 
-/* background */
+/* clustering */
 .chart-container {
     background:var(bg);
     border: 1px solid #334155;
@@ -334,6 +331,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 
 .image-display-box {
     flex-grow: 1;
+    /* height: auto; */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -346,7 +344,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 #cluster_chart_img {
     max-width: 100%;
     height: auto;
-    display: none; /* Hidden until JS fetches data */
+    display: none; 
 }
 
 /* Action Button */
@@ -367,15 +365,13 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 
 /* Cluster Dots */
 .dot { height: 12px; width: 12px; border-radius: 50%; }
-.green { background: #10b981; }
+.green { background: #34fe01; }
 .yellow { background: #f59e0b; }
-.red { background: #ef4444; }
+.red { background: #fe0000; }
 
 
 
-/* =========================================
-   8. Salary tab css
-========================================= */
+/* salary tb */
 .budget-card {
     background:  var(--bg-table); 
     border: 1px solid #e2e8f0;
@@ -488,6 +484,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     color: var(--text-main);
     margin-top: 20px;
     padding-top: 10px;
+    
 
 }.empty-state h1{
     color: rgb(111, 255, 0);
@@ -518,14 +515,11 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 
 .instruction-box li {
     margin-bottom: 10px;
-    font-size: 1rem;
+    font-size: 1 rem;
 }
 
 
-/* =========================================
-   10. FILTER
-========================================= */
-
+/* for filter */
 #sc_h{
     display: inline-block;
 }
@@ -544,8 +538,10 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 /* spinner */
 
 .spinner{
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #007bff;
+    border-top: 4px solid rgb(242, 80, 34);
+    border-bottom: 4px solid rgb(127, 186, 0);
+    border-left: 4px solid rgb(0, 164, 239);
+    border-right: 4px solid rgb(255, 185, 0);
     border-radius: 50%;
     width: 30px;
     height: 30px;
@@ -558,41 +554,22 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     100% { transform: rotate(360deg); }
 }
 
-
-/* =========================================
-   10. Database
-========================================= */
-
-#clearDbBtn {
-    background-color: #ef4444; /* Red for danger */
-    color: white;
-    padding: 10px 15px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    margin-left: 10px;
-}
-
-#clearDbBtn:hover {
-    background-color: #dc2626;
-}
-
-
-/* Settings and more  Tab Layout */
+/* Keep your existing .layout and .settings-sidebar */
 .layout {
     display: flex;
     gap: 20px;
     height: auto; 
     padding: 20px;
     border: 1px solid var(--layout-border);
-    transition: border-color 0.3;
+    transition: border-color 0.3s;
+    align-items: stretch;
 }
 
-/* Sidebar Styling */
 .settings-sidebar {
     flex: 0 0 280px; 
     background: var(--bg-sidebar);
     padding: 20px;
+    margin-left: 4px;
     border-radius: 12px;
     border: 1px solid #334155;
     display: flex;
@@ -600,79 +577,52 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     gap: 25px;
 }
 
-.sidebar-group h3 {
-    font-size: 1rem;
-    color: #f8f9fb;
-    margin-bottom: 15px;
-    border-bottom: 1px solid #334155;
-    padding-bottom: 5px;
-}
-
-/* Main Area Styling */
+/* Fills the empty space on the right */
 .settings-main {
-    flex: 1; /* Takes up remaining space */
-    background: var(--bg-table);
+    flex: 1;
+    background: var(--bg-sidebar);
+    padding: 25px;
     border-radius: 12px;
-    padding: 20px;
-    overflow-y: auto;
-}
-
-.db-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.warning-text {
-    font-size: 0.75rem;
-    color: #ef4444;
-    margin-top: 8px;
-}
-
-/* Table container to ensure scrolling within main */
-.db-table-container {
     border: 1px solid #334155;
-    border-radius: 8px;
-    background: #0f172a;
+    color: #f8f9fb;
 }
 
+.settings-main h2 {
+    color: #38bdf8;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
 
-.sidebar-search {
-    width: 100%;
-    padding: 5px;
-    background:var(--bg-sidebar);
-    border: 1px solid #334155;
-    border-radius: 8px;
+.settings-main p {
     color: var(--text-main);
-    font-size: 1.5rem;
-    outline: none;
-    transition: border-color 0.3s ease;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 20px;
 }
 
-.sidebar-search:focus {
-    border-color: #3b82f6; /* Blue focus ring */
+.info-card {
+    background: rgba(15, 23, 42, 0.5);
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid #334155;
 }
 
-
-/* Creates a visual break between different screening sessions */
-.batch-separator {
-    border-top: 3px solid #3b82f6 !important; 
-    margin-top: 15px;
-    
+.info-card h3 {
+    color: var(--heading-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
 }
 
-/* Optional: Add a subtle background to alternate batches */
-.batch-separator ~ tr:not(.batch-separator) {
-    
-    border-top: none;
+.info-card ul {
+    color: var(--text-main);
+    padding-left: 20px;
+    line-height: 3.0;
+    font-size: 20px;
+    margin: 0;
 }
 
- 
-
-/* =========================================
-   11. FOOTER
-========================================= */
+/* footer */
 footer {
     background-color: #1f2937; 
     color: #9ca3af; 

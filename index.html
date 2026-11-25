@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,8 +96,8 @@
                 <input type="number" id="experience_level" value="0"  step="1">
                 <small id="exp_fmt">1 year = 12 months</small>
 
-                <label>Cutoff Score (%)</label>
-                <input type="number" id="cutoff_score" value="70" min="40" max="90" step="5" required>
+                <label>Cutoff Score (30- 95%)</label>
+                <input type="number" id="cutoff_score" value="70" min="30" max="95" step="5" required>
 
 
                 <label id="upload-box-text">Upload Files Below</label>
@@ -110,13 +109,6 @@
                 <button onclick="runAnalysis()" id="submit_btn">🚀 Run Screening</button>
                 <button class="action-btn" onclick="clearScreener()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Screener</button>
 
-                <label>Report Scope</label>
-                <select id="report_scope">
-                    <option value="All Resumes">All Resumes</option>
-                    <option value="Selected Resumes Only">Selected Only</option>
-                </select>
-
-                <button id="downloadBtn" class="hidden" onclick="downloadExcel()">📥 Download Excel</button>
 
             </aside>
 
@@ -385,72 +377,63 @@
     </div>
 </div>
 
-<!-- settings and more tab -->
+
+
 <div id="settings" class="tabcontent">
     <div class="layout">
+              <aside>
+            <div class="settings-sidebar">
+                <div class="sidebar-group">
+                    <h2>🎨 Theme</h2>
+                    <button id="themeToggle" class="btn-secondary" onclick="toggleTheme()">☀️ Light Mode</button>
+                </div>
 
-        <aside class="settings-sidebar">
-            <div class="sidebar-group">
-                <h2>🎨 Theme</h2>
-                <button id="themeToggle" class="btn-secondary" onclick="toggleTheme()">☀️ Light Mode</button>
-            </div>
+                <div class="sidebar-group">
+                    <h2>⚡ Server Status</h2>
+                    <button id="pingBtn" class="btn-secondary" onclick="pingBackend()">
+                        📡 Wake / Ping Backend
+                    </button>
+                    <p id="serverStatus" style="margin-top: 4px; font-size: 0.85rem; color: #94a3b8;">
+                        Status: Idle
+                    </p>
+                </div>
 
-              <div class="sidebar-group">
-                <h2>⚡ Filter</h2>
-                <select id="filter_setting" onchange="apply_filter_setting()">
-                    <option value="all">All</option>
-                    <option value="selected">Selected</option>
-                    <option value="rejected">Rejected</option>
-                </select>
+                <div class="sidebar-group">
+                    <label for="report_scope">Download Resume Data</label>
+                    <select id="report_scope">
+                        <option value="All Resumes">All Resumes</option>
+                        <option value="Selected Resumes Only">Selected Only</option>
+                    </select>
+                    <button id="downloadBtn" class="hidden" onclick="downloadExcel()">📥 Download Excel</button>
+                </div>
             </div>
-               <div class="sidebar-group">
-                <h2>🔍 Search Records</h2>
-                <input type="text" id="dbSearchInput" 
-               placeholder="Search by name..." 
-               onkeyup="filterDatabaseRecords()" 
-               class="sidebar-search">
-             </div>
-
-            <div class="sidebar-group">
-                <h2>⚠️ Data Control</h2>
-                <button id="clearDbBtn" class="btn-danger" onclick="clearDatabase()">🗑️ Wipe Database</button>
-                <p class="warning-text">This action is permanent.</p>
-            </div>
-        
-         
         </aside>
+    
+        <div class="settings-main">
+            <h2>ℹ️ About AI Resume Screener</h2>
+            <p>
+                This platform uses machine learning and NLP clustering to evaluate, rank, and predict salary ranges for candidate resumes.
+            </p>
 
-        <main class="settings-main">
-            <div class="db-header">
-                <h1>🗄️ Database Records</h1>
+            <div class="info-card">
+                <h3>⚙️ System & Scoring Guide</h3>
+                <ul>
+                    <li><strong>Screener:</strong> Upload PDF resumes and match them against your job description.</li>
+                    <li><strong>Comparison:</strong> Compare top candidates side-by-side across key skill metrics.</li>
+                    <li><strong>Talent Clustering:</strong> Group applicants automatically using K-Means clustering.</li>
+                    <li><strong>Salary Prediction:</strong> Estimate expected compensation using regression modeling.</li>
+                </ul>
+            </div>
+        </div>
 
-              
-                <span id="recordCount" class="badge">0 Records Found</span>
-            </div>
-            
-            <div class="db-table-container">
-                <table id="dbHistoryTable">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Decision</th>
-                            <th>Score</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                        
-                        </tr>
-                    </thead>
-                    <tbody id="dbTableBody">
-                        </tbody>
-                </table>
-            </div>
-        </main>
-    </div>
+    </div> 
 </div>
+</div>
+</div> 
+
     <footer>
     <div class="footer-content">
-        <p>🚀 <strong>Advanced AI Resume Screener</strong> &copy; 2026</p>
+        <p>🚀 <strong>Advanced AI Resume Screener</strong> 2026</p>
         <p>Engineered by <strong>Mohd Altamash</strong> | Built with Python, FastAPI & JS</p>
         <div class="footer-links">
             <a href="https://github.com/altamash8986" target="_blank">GitHub</a>

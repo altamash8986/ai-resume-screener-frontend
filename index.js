@@ -1,13 +1,11 @@
-// ======================================================
-// 1. GLOBAL STATE MANAGEMENT & INITIALIZATION
-// ======================================================
+
 let excelData = "";
 let globalScreeningResults = []; // Primary store for all processed resumes
 let salaryPool = [];             // Cache for salary predictions
-const file_buffer = new DataTransfer(); // Acts as a permanent "shopping cart" for files
+const file_buffer = new DataTransfer(); 
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Check initial theme state
+    
     if (localStorage.getItem("theme") === "dark") {
         document.body.classList.add("dark-mode");
         document.getElementById("themeToggle").innerText = "☀️ Light Mode";
@@ -17,13 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if(defaultTab) {
         defaultTab.click();
     }
+
+    pingBackend();
 });
 
-
-// ======================================================
-// 2. NAVIGATION, THEME & UI HANDLERS
-// ======================================================
-
+// navigationa and theme
 function toggleTheme() {
     const body = document.body;
     const themeBtn = document.getElementById("themeToggle");
@@ -48,10 +44,11 @@ function openTab(event, tab_name) {
     document.getElementById(tab_name).style.display = "block";
     event.currentTarget.classList.add("active");
 
-    // Feature Handshake: Trigger data fetch/render on tab entry
+    
     if (tab_name === 'clustering') runClustering();
     if (tab_name === 'salary') renderSalaryData();
-    if (tab_name === "settings") loadDatabaseHistory();
+
+    
 }
 
 function toggleMode() {
@@ -64,7 +61,7 @@ function toggleMode() {
     jdDiv.classList.toggle("hidden", isRoleMode);
 }
 
-// File Input Handler (Buffer System with Duplicate Check)
+// buffer sytem for checking duplicates files
 const resumeFilesInput = document.getElementById("resumeFiles");
 if (resumeFilesInput) {
     resumeFilesInput.addEventListener("change", function(e) {
@@ -92,7 +89,6 @@ if (resumeFilesInput) {
         
         this.files = file_buffer.files;
         
-        // Optional: 
         if (duplicateCount > 0) {
             window.alert(`Added ${addedCount} files. Skipped ${duplicateCount} duplicates.`);
         }
@@ -122,12 +118,8 @@ function downloadExcel() {
 }
 
 
-// ======================================================
-// 3. FEATURE: AI SCREENER (MAIN ANALYSIS)
-// ======================================================
-
+// main ai analysis
 async function runAnalysis() {
-    // DOM Elements
     const placeholder = document.getElementById("screener_placeholder");
     const resultsTable = document.getElementById("resultsTable");
     const loading = document.getElementById("loading");
@@ -156,8 +148,8 @@ async function runAnalysis() {
     const cutoffInput = document.getElementById("cutoff_score");
     const cutoffScore = Number(cutoffInput.value);
     
-    if (!Number.isInteger(cutoffScore) || cutoffScore < 40 || cutoffScore > 90) {
-        resetScreenerUI("Cutoff score must be an integer between 40 and 90.");
+    if (!Number.isInteger(cutoffScore) || cutoffScore < 30 || cutoffScore > 95) {
+        resetScreenerUI("Cutoff score must be an integer between 30 and 95.");
         return;
     }
 
@@ -167,7 +159,7 @@ async function runAnalysis() {
         return;
     }
 
-    // 3. Prepare Payload
+
     const formData = new FormData();
     for (let file of files) formData.append("files", file);
     formData.append("input_mode", document.getElementById("input_mode").value);
@@ -179,6 +171,7 @@ async function runAnalysis() {
     formData.append("hiring_strategy", document.getElementById("hiring_strategy").value);
 
     // 4. API Request
+    
     try {
         const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/analyze", {
             method: "POST",
@@ -281,16 +274,12 @@ function clearScreener() {
         document.getElementById("resultsTable").classList.add("hidden");
         globalScreeningResults = [];
         excelData = "";
-        file_buffer.items.clear(); // Clear the file buffer!
+        file_buffer.items.clear(); 
         document.getElementById("resumeFiles").value = "";
     }
 }
 
-
-// ======================================================
-// 4. FEATURE: COMPARISON (HEAD-TO-HEAD)
-// ======================================================
-
+// comparison
 async function runComparison() {
     const placeholder = document.getElementById("comp_placeholder");
     const resultsArea = document.getElementById("comp_results_area");
@@ -304,7 +293,6 @@ async function runComparison() {
     }
     resultsArea.classList.add("hidden");
 
-    // SHOW SPINNER & LOCK BUTTON
     if (comp_loading) {
         comp_loading.classList.remove("hidden");
         comp_loading.style.display = "block";
@@ -355,6 +343,7 @@ async function runComparison() {
     formData.append("role", document.getElementById("comp_role").value);
     formData.append("chart_type", document.getElementById("chart_type").value);
     formData.append("input_mode", "Use Job Role");
+
 
    try {
         const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/comparison", {
@@ -431,11 +420,7 @@ function ClearCompare() {
     }
 }
 
-
-// ======================================================
-// 5. FEATURE: CLUSTERING (UNSUPERVISED ML)
-// ======================================================
-
+// to clustering 
 async function runClustering() {
     const img = document.getElementById("cluster_chart_img");
     const placeholder = document.getElementById("cluster_placeholder");
@@ -443,7 +428,7 @@ async function runClustering() {
     if (globalScreeningResults.length < 3) {
         img.style.display = "none";
         placeholder.style.display = "block";
-        placeholder.innerHTML = `<p style="padding:40px; border:2px dashed #444;">⚠️ Need at least 3 candidates to generate ML grouping.</p>`;
+        placeholder.innerHTML = `<p style="padding:150px ; border:2px dashed #444;">⚠️ Need at least 3 candidates to generate ML grouping.</p>`;
         return;
     }
 
@@ -479,10 +464,7 @@ function clearClustering() {
 }
 
 
-// ======================================================
-// 6. FEATURE: SALARY DASHBOARD (PREDICTIVE ML)
-// ======================================================
-
+// salary dashboard
 async function renderSalaryData() {
     const container = document.getElementById("candidateCheckboxContainer");
     const budgetRange = document.getElementById("budgetRange");
@@ -497,10 +479,11 @@ async function renderSalaryData() {
         return;
     }
 
-    container.innerHTML = "<p>🤖 Calculating market values...</p>";
+    container.innerHTML = "<p> Calculating market values...</p>";
+
 
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/salary", {
+        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(selectedCandidates)
@@ -564,92 +547,6 @@ function clearSalaryDashboard() {
 }
 
 
-// ======================================================
-// 7. FEATURE: DATABASE HISTORY & SETTINGS
-// ======================================================
-
-async function loadDatabaseHistory() {
-    const tableBody = document.getElementById("dbTableBody");
-    const recordCountElement = document.getElementById("recordCount");
-    let lastTimeFull = "";
-
-    try {
-        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/history");
-        const data = await response.json();
-
-        if (recordCountElement) {
-            const count = (data.results && data.results.length) ? data.results.length : 0;
-            recordCountElement.innerText = `${count} Records Found`;
-        }
-
-        if (data.results && data.results.length > 0) {
-            tableBody.innerHTML = "";
-
-            data.results.forEach(row => {
-                const tr = document.createElement("tr");
-                const dateObj = new Date(row.timestamp);
-                
-                const timeWithSeconds = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                const displayTime = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
-
-                if (lastTimeFull !== "" && timeWithSeconds !== lastTimeFull) {
-                    tr.classList.add("batch-separator");
-                }
-                lastTimeFull = timeWithSeconds;
-
-                tr.innerHTML = `
-                    <td>${row.id}</td>
-                    <td><strong>${row.resume_name}</strong></td>
-                    <td>${row.decision}</td>
-                    <td>${row.final_score}%</td>
-                    <td>${dateObj.toLocaleDateString('en-GB')}</td>
-                    <td style="color: #94a3b8;">${displayTime}</td>
-                `;
-                tableBody.appendChild(tr);
-            });
-        } else {
-            tableBody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>No history found.</td></tr>";
-        }
-    } catch (error) {
-        console.error("Database Error:", error);
-    }
-}
-
-function filterDatabaseRecords() {
-    const input = document.getElementById("dbSearchInput");
-    const filter = input.value.toLowerCase();
-    const tableBody = document.getElementById("dbTableBody");
-    const rows = tableBody.getElementsByTagName("tr");
-
-    for(let i = 0; i < rows.length; i++) {
-        const nameColumn = rows[i].getElementsByTagName("td")[1];
-        if(nameColumn) {
-            const txtValue = nameColumn.textContent || nameColumn.innerText;
-            if(txtValue.toLowerCase().indexOf(filter) > -1) {
-                rows[i].style.display = "";
-            } else {
-                rows[i].style.display = "none";
-            }
-        }
-    }
-}
-
-async function clearDatabase() {
-    if(!confirm("Are you sure you want to permanently delete all saved records?")) return;
-    
-    try {
-        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/clear_history", { method: "DELETE" });
-
-        if(response.ok) {
-            alert("Database has been deleted");
-            location.reload();
-        }
-    } catch (error) {
-        window.alert("Failed to clear database!");
-    }
-}
-
-// Global Filtering Handlers
 function apply_filter() {
     const filter_val = document.getElementById("filter").value.toLowerCase();
     const rows = document.querySelectorAll("#tableBody tr");
@@ -665,17 +562,54 @@ function apply_filter() {
         }
     });
 }
-function apply_filter_setting() {
-    const filter_val_setting = document.getElementById("filter_setting").value.toLowerCase();
-    const rows = document.querySelectorAll("#dbTableBody tr");
 
-    rows.forEach(row => { 
-        if(row.cells && row.cells.length>2){
-        const decision_text_setting = row.cells[2].innerText.toLowerCase();
-        if(filter_val_setting === "all" || decision_text_setting.includes(filter_val_setting)) {
-            row.style.display = "";
+
+// ping wake up section below
+const BACKEND_URL = "https://altamash007-ai-resume-screener-backend.hf.space";
+// const BACKEND_URL = "http://127.0.0.1:8000"; 
+
+async function pingBackend() {
+    const pingBtn = document.getElementById("pingBtn");
+    const statusText = document.getElementById("serverStatus");
+
+    if (pingBtn) {
+        pingBtn.disabled = true;
+        pingBtn.innerText = "⏳ Waking Server...";
+    }
+    if (statusText) {
+        statusText.style.color = "#f59e0b";
+        statusText.innerText = "Status: Pinging Hugging Face container...";
+    }
+
+    const startTime = performance.now();
+
+    try {
+        const response = await fetch(`${BACKEND_URL}/`, {
+            method: "GET",
+            signal: AbortSignal.timeout(60000) // 60s timeout for cold starts
+        });
+
+        const latency = Math.round(performance.now() - startTime);
+
+        if (response.ok) {
+            if (pingBtn) pingBtn.innerText = `🟢 Online `;
+            if (statusText) {
+                statusText.style.color = "#10b981";
+                statusText.style.fontSize = "20px"
+                statusText.innerText = `Status: Ready • Latency ${latency}ms`;
+            }
         } else {
-            row.style.display = "none";
-        }}
-    });
+            throw new Error(`HTTP ${response.status}`);
+        }
+    } catch (error) {
+        if (pingBtn) pingBtn.innerText = "🔴 Retry Ping";
+        if (statusText) {
+            statusText.style.color = "#ef4444";
+            statusText.innerText = error.name === "TimeoutError"
+                ? "Status: Still booting — click retry"
+                : "Status: Offline or unreachable";
+        }
+    } finally {
+        if (pingBtn) pingBtn.disabled = false;
+    }
 }
