@@ -1,7 +1,6 @@
 
 let excelData = "";
-let globalScreeningResults = []; // Primary store for all processed resumes
-let salaryPool = [];             // Cache for salary predictions
+let globalScreeningResults = [];
 const file_buffer = new DataTransfer(); 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pingBackend();
 });
 
-// navigationa and theme
+
 function toggleTheme() {
     const body = document.body;
     const themeBtn = document.getElementById("themeToggle");
@@ -46,9 +45,7 @@ function openTab(event, tab_name) {
 
     
     if (tab_name === 'clustering') runClustering();
-    if (tab_name === 'salary') renderSalaryData();
 
-    
 }
 
 function toggleMode() {
@@ -126,7 +123,6 @@ async function runAnalysis() {
     const downloadBtn = document.getElementById("downloadBtn");
     const submit_btn = document.getElementById("submit_btn");
 
-    // 1. UI RESET
     if (placeholder) {
         placeholder.classList.add("hidden");
         placeholder.style.display = "none";
@@ -134,7 +130,7 @@ async function runAnalysis() {
     resultsTable.classList.add("hidden");
     downloadBtn.classList.add("hidden");
 
-    // SHOW SPINNER & LOCK BUTTON
+
     if (loading) {
         loading.classList.remove("hidden");
         loading.style.display = "block";
@@ -173,7 +169,7 @@ async function runAnalysis() {
     // 4. API Request
     
     try {
-        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/analyze", {
+        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/analyze",  {
             method: "POST",
             body: formData
         });
@@ -194,7 +190,7 @@ async function runAnalysis() {
             placeholder.style.display = "flex";
         }
     } finally {
-        // HIDE SPINNER & UNLOCK BUTTON
+        
         if (loading) {
             loading.classList.add("hidden");
             loading.style.display = "none";
@@ -460,89 +456,6 @@ function clearClustering() {
         const placeholder = document.getElementById("cluster_placeholder");
         placeholder.style.display = "block";
         placeholder.innerHTML = "<h3>Map Cleared</h3>";
-    }
-}
-
-
-// salary dashboard
-async function renderSalaryData() {
-    const container = document.getElementById("candidateCheckboxContainer");
-    const budgetRange = document.getElementById("budgetRange");
-    const budgetText = document.getElementById("budgetText");
-
-    const selectedCandidates = globalScreeningResults.filter(c => c.Decision.includes("Selected"));
-
-    if (selectedCandidates.length === 0) {
-        container.innerHTML = '<p class="placeholder-text">No selected candidates to budget.</p>';
-        budgetRange.innerText = "₹0 - ₹0";
-        budgetText.innerText = "Total Estimated Budget for 0 Candidates";
-        return;
-    }
-
-    container.innerHTML = "<p> Calculating market values...</p>";
-
-
-    try {
-        const response = await fetch("https://altamash007-ai-resume-screener-backend.hf.space/salary", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(selectedCandidates)
-        });
-
-        const data = await response.json();
-        if (data.status === "success") {
-            salaryPool = data.salary_data;
-            renderSalaryCheckboxes();
-            calculateTotalBudget();
-        }
-    } catch (err) {
-        container.innerHTML = "<p style='color:red;'>❌ Error connecting to Salary Engine.</p>";
-    }
-}
-
-function renderSalaryCheckboxes() {
-    const container = document.getElementById("candidateCheckboxContainer");
-    container.innerHTML = salaryPool.map(candidate => `
-        <div class="candidate-pill">
-            <input type="checkbox" checked class="budget-check" 
-                   value="${candidate.Resume}" onchange="calculateTotalBudget()">
-            <label>${candidate.Resume}</label>
-        </div>
-    `).join('');
-}
-
-function calculateTotalBudget() {
-    const checks = document.querySelectorAll(".budget-check:checked");
-    const rangeDisplay = document.getElementById("budgetRange");
-    const textDisplay = document.getElementById("budgetText");
-
-    let totalMin = 0;
-    let totalMax = 0;
-
-    checks.forEach(check => {
-        const candidate = salaryPool.find(c => c.Resume === check.value);
-        if (candidate) {
-            const numericValue = parseInt(candidate.predicted_salary.replace(/[^\d]/g, ''));
-            totalMin += numericValue * 0.9;
-            totalMax += numericValue * 1.1;
-        }
-    });
-
-    textDisplay.innerText = `Total Estimated Budget for ${checks.length} Candidates`;
-    rangeDisplay.innerText = `₹${Math.round(totalMin).toLocaleString()} - ₹${Math.round(totalMax).toLocaleString()}`;
-}
-
-function toggleAllCheckboxes(state) {
-    document.querySelectorAll(".budget-check").forEach(c => c.checked = state);
-    calculateTotalBudget();
-}
-
-function clearSalaryDashboard() {
-    if(confirm("Clear Budget Dashboard?")){
-        salaryPool = [];
-        document.getElementById("candidateCheckboxContainer").innerHTML = '<p class="placeholder-text">Dashboard Cleared.</p>';
-        document.getElementById("budgetRange").innerText = "₹0 - ₹0";
-        document.getElementById("budgetText").innerText = "Total Estimated Budget for 0 Candidates";
     }
 }
 
