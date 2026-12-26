@@ -36,7 +36,6 @@
         <button class="tab_link" id="defaultOpen" onclick="openTab(event, 'screener')">Screener</button>
         <button class="tab_link" onclick="openTab(event, 'comparison')">Comparison</button>
         <button class="tab_link" onclick="openTab(event, 'clustering')">Talent Clustering </button>
-        <button class="tab_link" onclick="openTab(event, 'salary')">Salary Prediction </button>
         <button class="tab_link" onclick="openTab(event, 'settings')">Settings and More</button>
         
     </div>
@@ -82,7 +81,7 @@
 
                 <div id="jd_div" class="hidden">
                     <label>Custom Job Description</label>
-                    <textarea id="jd_text" rows="4"></textarea>
+                    <textarea id="jd_text" rows="4" placeholder="Paste the job description and required skills..."></textarea>
                 </div>
 
                 <label>Hiring Strategy</label>
@@ -93,11 +92,11 @@
                 </select>
 
                 <label >Experience in Months</label>
-                <input type="number" id="experience_level" value="0"  step="1">
+                <input type="number" id="experience_level" value="0"  step="1" min="0">
                 <small id="exp_fmt">1 year = 12 months</small>
 
                 <label>Cutoff Score (30- 95%)</label>
-                <input type="number" id="cutoff_score" value="70" min="30" max="95" step="5" required>
+                <input type="number" id="cutoff_score" value="70" min="30" max="95" step="1">
 
 
                 <label id="upload-box-text">Upload Files Below</label>
@@ -135,7 +134,8 @@
             
      
             <div id="screener_placeholder" class="empty-state">
-                <h1>First Time it takes time to load because 'Hugging Face Backend is Starting'</h1>
+                <h1>First request may take 30–60s while the backend server wakes up.</h1>
+                
                 <div class="placeholder-icon">📂</div>
             
                 <h2>Welcome to AI Resume Screener PRO</h2>
@@ -157,8 +157,8 @@
                             <th>S.No</th>
                             <th>Resume</th>
                             <th>Decision</th>
-                            <th>Plagiarism Checker</th>
-                            <th>Final Score Decision</th>
+                            <th>Authenticity Check</th>
+                            <th>Final Score</th>
                            
                             <th>Skill Score</th>
                             <!-- <th>Experience</th> -->
@@ -241,8 +241,6 @@
             <main class="content">
             <h1>📊 Head-to-Head Report</h1>
 
-            
-
             <div id="comp_placeholder" class="empty-state">
                 <div class="placeholder-icon">⚖️</div>
                 <h2>Ready for Comparison?</h2>
@@ -294,8 +292,7 @@
             <button class="action-btn" onclick="runClustering()">🔄 Refresh Clusters</button>
             <button class="action-btn" onclick="clearClustering()" style="background: #a61818; margin-top: 10px;">🗑️ Clear Map</button>
 
-            <div class="legend-box">
-                <label>Cluster Legend</label>
+               <label>Cluster Legend</label>
                 <div class="legend-item">
                     <span class="dot green"></span>
                     <div class="legend-text"><strong>🟢 Cluster 1: Top Talent</strong></div>
@@ -308,7 +305,7 @@
                     <span class="dot red"></span>
                     <div class="legend-text"><strong>🔴 Cluster 3: Underqualified</strong></div>
                 </div>
-            </div>
+            
             
         </aside>
 
@@ -333,52 +330,8 @@
     </div>
 </div>
 
-<!-- Salary Tab -->
 
-<div id="salary" class="tabcontent">
-    <div class="layout">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <span class="icon">💰</span>
-                <h2>Salary Tool</h2>
-            </div>
-            <div class="info-card">
-                <p>Calculates individual market value and total hiring budget using <strong>Linear Regression</strong>.</p>
-            </div>
-            <button class="action-btn clear-btn" onclick="clearSalaryDashboard()">🗑️ Clear All Data</button>
-        </aside>
-
-        <main class="content">
-            <header class="dashboard-header">
-                <div class="header-main">
-                    <h1>💰 Hiring Budget Dashboard</h1>
-                    <p>Select candidates to calculate combined budget estimates.</p>
-                </div>
-            </header>
-
-            <div class="budget-card">
-                <div class="selection-control">
-                    <div id="candidateCheckboxContainer" class="checkbox-grid">
-                        <p class="placeholder-text">Run a screening to see selected candidates.</p>
-                    </div>
-                    
-                    <div class="btn-group">
-                        <button class="secondary-btn" onclick="toggleAllCheckboxes(true)">Select All</button>
-                        <button class="secondary-btn" onclick="toggleAllCheckboxes(false)">Deselect All</button>
-                    </div>
-                </div>
-
-                <div id="totalBudgetDisplay" class="summary-box">
-                    <p id="budgetText" class="summary-label">Total Estimated Budget for 0 Candidates</p>
-                    <h2 id="budgetRange" class="budget-value">₹0 - ₹0</h2>
-                </div>
-            </div>
-        </main>
-    </div>
-</div>
-
-
-
+<!-- setting and more tab -->
 <div id="settings" class="tabcontent">
     <div class="layout">
               <aside>
@@ -411,9 +364,7 @@
     
         <div class="settings-main">
             <h2>ℹ️ About AI Resume Screener</h2>
-            <p>
-                This platform uses machine learning and NLP clustering to evaluate, rank, and predict salary ranges for candidate resumes.
-            </p>
+            
 
             <div class="info-card">
                 <h3>⚙️ System & Scoring Guide</h3>
@@ -421,11 +372,9 @@
                     <li><strong>Screener:</strong> Upload PDF resumes and match them against your job description.</li>
                     <li><strong>Comparison:</strong> Compare top candidates side-by-side across key skill metrics.</li>
                     <li><strong>Talent Clustering:</strong> Group applicants automatically using K-Means clustering.</li>
-                    <li><strong>Salary Prediction:</strong> Estimate expected compensation using regression modeling.</li>
                 </ul>
             </div>
         </div>
-
     </div> 
 </div>
 </div>
@@ -445,7 +394,6 @@
 </footer>
     <script src="index.js"></script>
 </body>
-
 
 
 
