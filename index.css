@@ -1,6 +1,4 @@
-/* =========================================
-   1. THEME VARIABLES (DARK / LIGHT MODE)
-========================================= */
+/* theme */
 :root {
     --bg-body: #ffffff;        /* Light background */
     --bg-sidebar: #ffffffc2;     /* White sidebar */
@@ -24,9 +22,7 @@ body.dark-mode {
     --layout-border: #3a4a62;  /* Soft dark layout border */
 }
 
-/*
-   2. BASE STYLES & LAYOUT
-========================================= */
+/* base layout */
 body { 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
     background: var(--bg-body); 
@@ -65,9 +61,8 @@ body {
 h1, h2 { color: var(--heading-color); transition: color 0.3s; }
 .hidden { display: none; }
 
-/* =========================================
-   3. HEADER STYLES
- */
+
+/* header */
 .main-header {
     background-color: #1f2937; 
     color: #ffffff;
@@ -161,9 +156,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     
 }
 
-/* ***************************************
-   4. TABS
-========================================= */
+/* tab */
 .tab {
     display: flex;
     flex-direction: row;
@@ -208,9 +201,7 @@ h1, h2 { color: var(--heading-color); transition: color 0.3s; }
     background-color: var(--bg-body);
 }
 
-/* =========================================
- SIDEBAR FORMS & BUTTONS
- */
+/* sidebar */
 label { display: block; margin-top: 10px; font-weight: bold; font-size: 1.2rem; }
 
 select, input[type="number"], textarea { 
@@ -265,9 +256,7 @@ button:hover { background: #0056b3; }
 }
 .theme-btn:hover { background-color: #007bff; color: white; }
 
-/* =========================================
-   6. TABLES & PROGRESS BARS
--------------------------------------------- */
+/* tables */
 table { 
     width: 100%;  
     border-collapse: collapse; 
@@ -369,113 +358,12 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 .yellow { background: #f59e0b; }
 .red { background: #fe0000; }
 
-
-
-/* salary tb */
-.budget-card {
-    background:  var(--bg-table); 
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    color: #1e293b;
-}
-
-.checkbox-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 20px;
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    min-height: 80px;
-    align-items: center;
-}
-
-/* Individual Candidate Checkbox Pills */
-.candidate-pill {
-    display: flex;
-    align-items: center;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.candidate-pill:hover {
-    border-color: #3b82f6;
-    background: #eff6ff;
-}
-
-.candidate-pill input {
-    margin-right: 10px;
-    cursor: pointer;
-}
-
-/* Summary Box */
-.summary-box {
-    text-align: center;
-    background: #eff6ff; 
-    padding: 40px 20px;
-    border-radius: 12px;
-    border: 1px solid #dbeafe;
-    margin-top: 20px;
-}
-
-.summary-label {
-    font-size: 1.1rem;
-    color: #475569;
-    font-weight: 600;
-    margin-bottom: 12px;
-}
-
-.budget-value {
-    color: #3b82f6; 
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin: 0;
-    letter-spacing: -1px;
-}
-
-/* Buttons */
-.btn-group {
-    display: flex;
-    gap: 12px;
-}
-
-.secondary-btn {
-    flex: 1;
-    padding: 12px;
-    background: #e2e8f0;
-    color: #475569;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.secondary-btn:hover {
-    background: #cbd5e1;
-}
-
-.clear-btn {
-    background: #ff0101 !important;
-    margin-top: 20px;
-}
-
-
-
 .empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 200px 60px;
+    padding: 20px 60px;
     
     background: var(--bg-table); 
     border: 2px dashed var(--border-color);
@@ -554,7 +442,6 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     100% { transform: rotate(360deg); }
 }
 
-/* Keep your existing .layout and .settings-sidebar */
 .layout {
     display: flex;
     gap: 20px;
@@ -577,7 +464,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
     gap: 25px;
 }
 
-/* Fills the empty space on the right */
+
 .settings-main {
     flex: 1;
     background: var(--bg-sidebar);
@@ -601,7 +488,7 @@ th { background: #2c3e50; color: white; padding: 5px 5px; }
 }
 
 .info-card {
-    background: rgba(15, 23, 42, 0.5);
+    background: var(--bg-body);
     padding: 18px;
     border-radius: 8px;
     border: 1px solid #334155;
