@@ -184,7 +184,7 @@ async function runAnalysis() {
 
 
     } catch (error) {
-        alert("Check Given Inputs  -> failed to connect.");
+        alert(" 30 resume max per upload");
         if (placeholder) {
             placeholder.classList.remove("hidden");
             placeholder.style.display = "flex";
